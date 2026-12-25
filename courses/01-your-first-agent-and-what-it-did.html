@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 1 of 6. Build your first agent with Google's ADK, then read the record of one answer to see what Gemini, the library and your own code each did.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Your first agent, and what it did - learn adk agents with phoebe">
+<meta property="og:description" content="Session 1 of 6. Build your first agent with Google's ADK, then read the record of one answer to see what Gemini, the library and your own code each did.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-adk-agents-with-phoebe/courses/01-your-first-agent-and-what-it-did.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-adk-agents-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-adk-agents-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 1 · Your first agent, and what it did - learn adk agents with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-adk-agents-with-phoebe</a> / Session 1 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Agents in Code with ADK · Session 1 of 6</div>
+    <h1>Your first agent, and what it <span class="accent">did</span></h1>
+    <p class="sub">Build one agent with two tools, then read the record of a single answer. You will see what Gemini did, what the library did, and which decisions were always yours.</p>
+    <div class="chip-row">
+      <span class="chip level">🟡 Practitioner</span>
+      <span class="chip audience">Builders who can run commands and read a little Python</span>
+      <span class="chip audience">Needs a personal Google account with billing</span>
+      <span class="chip time">45 min, plus a wait of 5 to 10</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Start</span>
+      <span class="a2" style="flex:4">3-18 · Loop, limits and record</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: one agent</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+    <p class="lede"><strong>Pellworth Parts</strong> is a constructed example: a supplier of industrial spare parts in Southeast Asia. Its technicians ask from the site: is this part in stock, and when can it arrive? Over six sessions you build the repair desk that answers them, with three agents working together.</p>
+    <p>Pellworth starts with a puzzle. In a trial, the desk told a technician that a pump seal was in stock, and it was. Then a manager asked how the desk knew. Had it checked, or had it guessed well? Nobody could say, because nobody had kept a record.</p>
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = more depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself</span>
+    </div>
+    <div class="callout win"><p><strong>★ What you walk out with tonight.</strong> One working agent with two tools, a rule it cannot argue with, and a record that shows who did what, and when.</p></div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker"><span class="klabel">Part 1 · covers agents and tools</span><h2>Gemini asks, ADK carries</h2><span class="tag concept">5 min live</span></div>
+    <p class="lede">An agent is a model that can ask for tools, in a loop, until it can answer. You can write that loop yourself. The Agent Development Kit, ADK, is Google's free library that writes it for you.</p>
+    <figure class="zoomable"><svg viewBox="0 0 850 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ADK stands between Gemini and your code. The technician asks ADK. ADK sends the question to Gemini, which can only ask for tools. ADK calls your tools, which are the only part that acts, and sends the results back. Every step is written to a record: Gemini asks, tools return, Gemini answers, done.">
+<defs><filter id="g1aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="g1aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12292B" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+<style>.g1aH { font: 800 13px Inter, sans-serif; fill: #12292B; } .g1aS { font: 400 12px Inter, sans-serif; fill: #465C5E; } .g1aG { font: 700 12px Inter, sans-serif; fill: #08484B; }</style>
+<g filter="url(#g1aSk)" stroke="#12292B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="84" width="170" height="92" rx="10" fill="#FFFFFF"/><rect x="300" y="60" width="250" height="140" rx="10" fill="#E6F5F4"/><rect x="650" y="84" width="170" height="92" rx="10" fill="#F0EFFE"/><rect x="300" y="260" width="250" height="70" rx="10" fill="#FFFFFF"/><path d="M202 118 L294 118" marker-end="url(#g1aAr)"/><path d="M298 146 L206 146" marker-end="url(#g1aAr)"/><path d="M552 112 L644 112" marker-end="url(#g1aAr)"/><path d="M648 146 L556 146" marker-end="url(#g1aAr)"/><path d="M405 202 L405 254" marker-end="url(#g1aAr)"/><path d="M445 258 L445 206" marker-end="url(#g1aAr)"/><path d="M120 384 L730 384"/><path d="M150 377 L150 391"/><path d="M300 377 L300 391"/><path d="M450 377 L450 391"/><path d="M600 377 L600 391"/></g><text class="g1aH" x="30" y="34">ADK STANDS BETWEEN GEMINI AND YOUR CODE</text><text class="g1aH" x="115" y="126" text-anchor="middle">Technician</text><text class="g1aS" x="115" y="148" text-anchor="middle">asks, then reads</text><text class="g1aH" x="425" y="112" text-anchor="middle">ADK</text><text class="g1aS" x="425" y="136" text-anchor="middle">runs the loop, keeps the history,</text><text class="g1aS" x="425" y="156" text-anchor="middle">checks the fields, writes the record</text><text class="g1aH" x="735" y="126" text-anchor="middle">Gemini</text><text class="g1aS" x="735" y="148" text-anchor="middle">can only ask</text><text class="g1aH" x="425" y="290" text-anchor="middle">Your tools</text><text class="g1aS" x="425" y="312" text-anchor="middle">the only part that acts</text><text class="g1aS" x="150" y="412" text-anchor="middle">Gemini asks</text><text class="g1aS" x="300" y="412" text-anchor="middle">tools return</text><text class="g1aS" x="450" y="412" text-anchor="middle">Gemini answers</text><text class="g1aS" x="600" y="412" text-anchor="middle">done</text><text class="g1aG" x="740" y="389">the record</text></svg><figcaption>🔍 Click to zoom - Gemini asks, ADK carries, your tools act</figcaption></figure>
+    <details class="card" open><summary><span class="mode live">Live</span>What an agent looks like in code<span class="mini">3 min</span><span class="caret">▶</span></summary><div class="body"><p>A tool is an ordinary Python function. ADK reads its name, its types and its description, and turns them into the notes Gemini sees. So the description is not a comment for colleagues: <strong>it is how Gemini decides when to use the tool</strong>.</p><p>The agent itself is short: a name, a model, instructions and a list of tools. There is no loop to write and no history to keep.</p></div></details>
+    <details class="card"><summary><span class="mode self">Self-study</span>If you wrote the loop by hand before<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>In <a href="https://phoebefu6.github.io/learn-gemini-for-builders-with-phoebe/courses/03-let-it-look-things-up.html">Gemini for Builders</a>, the loop took 30 lines and describing two tools took 12 more. Here ADK does both. The tools themselves are almost the same, because deciding and acting were always your part.</p></div></details>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker"><span class="klabel">Part 2 · covers limits and errors</span><h2>What stays yours</h2><span class="tag concept">5 min live</span></div>
+    <p class="lede">A library that runs the loop also comes with its own defaults. Three of them can surprise you.</p>
+    <figure class="zoomable"><svg viewBox="0 0 850 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ADK takes over the loop, describing tools to Gemini, catching missing fields and unknown tools, and the record. You still decide what a tool may do, what it says when it fails, how many model calls one question may use, and whether lookups run at the same time.">
+<defs><filter id="g1bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="g1bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12292B" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+<style>.g1bH { font: 800 13px Inter, sans-serif; fill: #12292B; } .g1bS { font: 400 12px Inter, sans-serif; fill: #465C5E; } .g1bG { font: 700 12px Inter, sans-serif; fill: #08484B; }</style>
+<g filter="url(#g1bSk)" stroke="#12292B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="60" width="380" height="214" rx="10" fill="#E6F5F4"/><rect x="440" y="60" width="380" height="214" rx="10" fill="#F0EFFE"/></g><text class="g1bH" x="30" y="34">WHAT YOU HAND OVER, AND WHAT YOU KEEP</text><text class="g1bH" x="220" y="92" text-anchor="middle">ADK takes over</text><text class="g1bH" x="630" y="92" text-anchor="middle">You still decide</text><text class="g1bS" x="220" y="130" text-anchor="middle">the loop: ask, run, send back</text><text class="g1bS" x="630" y="130" text-anchor="middle">what a tool may do: 10 pieces, no more</text><text class="g1bS" x="220" y="164" text-anchor="middle">telling Gemini what your tools are</text><text class="g1bS" x="630" y="164" text-anchor="middle">what a tool says when it fails</text><text class="g1bS" x="220" y="198" text-anchor="middle">catching missing fields and unknown tools</text><text class="g1bS" x="630" y="198" text-anchor="middle">how many model calls one question may use</text><text class="g1bS" x="220" y="232" text-anchor="middle">a record of every step</text><text class="g1bS" x="630" y="232" text-anchor="middle">whether lookups run at the same time</text></svg><figcaption>🔍 Click to zoom - the library runs the loop, and your rules stay yours</figcaption></figure>
+    <details class="card" open><summary><span class="mode live">Live</span>Three defaults to know<span class="mini">4 min</span><span class="caret">▶</span></summary><div class="body"><p><strong>One question may use 500 model calls.</strong> Every call sends the whole conversation again, so a loop that goes round in circles gets more expensive each time. The lab sets the limit to 5.</p><p><strong>A tool that crashes stops everything.</strong> ADK does handle two mistakes for you: a missing field, and a tool that does not exist. It tells Gemini, which can try again. But an error inside your function ends the answer. So each tool catches its own errors and returns plain words.</p><p><strong>Lookups take turns.</strong> Gemini may ask for two lookups in one step, but ADK runs ordinary functions one after another unless you give it a thread pool. The lab does, and the homework measures the difference.</p></div></details>
+    <details class="card"><summary><span class="mode self">Self-study</span>Why the order tool only writes a draft<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>The safest limit on a tool is what it is able to do. This agent has no tool that places an order. The most it can do is write a draft that says <code>waiting for a person</code>. In session 3 you add the step where a person says yes or no.</p></div></details>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker"><span class="klabel">Part 3 · covers the record</span><h2>Who acts next?</h2><span class="tag concept">5 min live</span></div>
+    <p class="lede">ADK keeps an event for every step. One detail makes them hard to read: it files your tools' results under the agent's name too. So you have to know who really acted. Practise here first.</p>
+    <div class="cost" id="record"></div>
+    <div class="callout tip"><p><strong>Try this next.</strong> Choose the order for 500 and untick the first box. Then go back to the first question, and switch off the stock system with and without the second box ticked.</p></div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker"><span class="klabel">Build-along</span><h2>One agent, three questions</h2><span class="tag demo">★ 22 min · everyone builds</span></div>
+    <p class="lede">Everything runs in Cloud Shell, Google's free terminal in the browser. Copy one box at a time and read what comes back before you go on. I expect the three questions to cost a few US cents at most.</p>
+    <div class="steps"><div class="step"><p><strong>Open the terminal, as the right person.</strong> In a browser profile signed in to your personal Google account, open <a href="https://shell.cloud.google.com">shell.cloud.google.com</a>. Run this and click <strong>Authorize</strong> if asked. The starred account must be your personal one.</p><div class="prompt-box good"><span class="label">Who am I?</span>gcloud auth list</div></div><div class="step"><p><strong>Save the rebuild script.</strong> It makes a fresh project with billing, an alert, Part Finder and the agent library. Nothing here costs money while idle. The box scrolls, and Copy takes all of it.</p><div class="prompt-box good"><span class="label">The rebuild script</span><span class="long" tabindex="0">mkdir -p ~/pellworth-desk/desk
+cat &gt; ~/pellworth-desk/rebuild.sh &lt;&lt;'END_OF_FILE'
+#!/usr/bin/env bash
+# Rebuilds Pellworth's safe project, its Part Finder service and the agent library in one go.
+# Safe to run again: it skips whatever is already there. Nothing it creates costs money while idle.
+set -uo pipefail
+LAB="$HOME/pellworth-desk"
+LOG="$LAB/rebuild.log"
+mkdir -p "$LAB/partfinder" &amp;&amp; cd "$LAB" || exit 1
+# Forget any other project this terminal was using, then load this one.
+unset PROJECT_ID BILLING_ACCOUNT
+touch env.sh &amp;&amp; source ./env.sh
+
+say()  { echo; echo "== $1"; }
+stop() { echo; echo "STOPPED: $1"; echo "Fix that, then run this script again. Details are in $LOG"; exit 1; }
+# try TIMES COMMAND...: a new account or API can take a minute to exist everywhere, so ask again.
+try() {
+  local times=$1 i; shift
+  for i in $(seq "$times"); do
+    "$@" &gt;&gt; "$LOG" 2&gt;&amp;1 &amp;&amp; return 0
+    [ "$i" -lt "$times" ] &amp;&amp; sleep 10
+  done
+  return 1
+}
+
+say "1 of 8  Who and what pays"
+echo "Signed in as $(gcloud config get-value account 2&gt;/dev/null)"
+read -r -p "Is that your personal account? Type y or n: " yes
+[ "$yes" = "y" ] || stop "Switch to a browser profile with your personal account"
+if [ -z "${BILLING_ACCOUNT:-}" ]; then
+  ids=(); names=()
+  while IFS=$'\t' read -r id name; do
+    [ -n "$id" ] &amp;&amp; ids+=("${id#billingAccounts/}") &amp;&amp; names+=("$name")
+  done &lt; &lt;(gcloud billing accounts list --filter=open=true --format='value(name,displayName)' 2&gt;&gt; "$LOG")
+  [ "${#ids[@]}" -gt 0 ] || stop "No open billing account found. Create one in the billing console"
+  for i in "${!ids[@]}"; do echo "  $((i + 1))) ${names[$i]}"; done
+  read -r -p "Which billing account is your personal one? Type its number: " n
+  [[ "$n" =~ ^[1-9][0-9]*$ ]] &amp;&amp; [ "$n" -le "${#ids[@]}" ] || stop "That number is not on the list"
+  BILLING_ACCOUNT="${ids[$((n - 1))]}"
+fi
+
+say "2 of 8  Project, billing, region"
+state=""
+[ -n "${PROJECT_ID:-}" ] &amp;&amp; state=$(gcloud projects describe "$PROJECT_ID" --format='value(lifecycleState)' 2&gt;&gt; "$LOG")
+if [ -z "${PROJECT_ID:-}" ] || [ "$state" = "DELETE_REQUESTED" ]; then
+  PROJECT_ID="pellworth-desk-$(openssl rand -hex 3)"; state=""
+fi
+cat &gt; env.sh &lt;&lt;EOF
+export PROJECT_ID=$PROJECT_ID
+export REGION=asia-southeast1
+export BILLING_ACCOUNT=$BILLING_ACCOUNT
+export BUCKET=$PROJECT_ID-stock
+export RUN_SA=partfinder-run@$PROJECT_ID.iam.gserviceaccount.com
+export APP_SA=partfinder-app@$PROJECT_ID.iam.gserviceaccount.com
+# ADK reads these three: use Google Cloud with your sign-in, in this project.
+export GOOGLE_GENAI_USE_ENTERPRISE=TRUE
+export GOOGLE_CLOUD_PROJECT=$PROJECT_ID
+export GOOGLE_CLOUD_LOCATION=global
+EOF
+source ./env.sh
+[ "$state" = "ACTIVE" ] || try 1 gcloud projects create "$PROJECT_ID" --name="Pellworth Desk" \
+  || stop "The project was not created"
+try 1 gcloud config set project "$PROJECT_ID" || stop "The project was not selected"
+try 1 gcloud config set run/region "$REGION" || stop "The region was not set"
+try 3 gcloud billing projects link "$PROJECT_ID" --billing-account="$BILLING_ACCOUNT" \
+  || stop "Billing was not linked"
+
+say "3 of 8  Switch on the products (1 to 2 minutes)"
+try 3 gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com \
+  billingbudgets.googleapis.com iam.googleapis.com iamcredentials.googleapis.com \
+  storage.googleapis.com aiplatform.googleapis.com || stop "The products were not switched on"
+
+say "4 of 8  Budget alert"
+have_alert() {
+  gcloud billing budgets list --billing-account="$BILLING_ACCOUNT" --format='value(displayName)' 2&gt;&gt; "$LOG" \
+    | grep -qx "$PROJECT_ID-alert"
+}
+# 8 is in your billing currency. Credits are left out, so they cannot hide the spending.
+make_alert() {
+  have_alert || gcloud billing budgets create --billing-account="$BILLING_ACCOUNT" \
+    --display-name="$PROJECT_ID-alert" --budget-amount=8 --calendar-period=month \
+    --filter-projects="projects/$PROJECT_ID" --credit-types-treatment=exclude-all-credits \
+    --threshold-rule=percent=0.5 --threshold-rule=percent=0.9 \
+    --threshold-rule=percent=1.0,basis=forecasted-spend
+}
+try 12 make_alert || stop "The budget alert was not created"
+
+say "5 of 8  Two identities and a private stock file"
+ME=$(gcloud config get-value account 2&gt;/dev/null)
+make_account() {
+  gcloud iam service-accounts describe "$1@$PROJECT_ID.iam.gserviceaccount.com" \
+    || gcloud iam service-accounts create "$1" --display-name="$2"
+}
+try 6 make_account partfinder-run "Part Finder service" || stop "The service identity was not created"
+try 6 make_account partfinder-app "Technician app" || stop "The app identity was not created"
+try 12 gcloud iam service-accounts add-iam-policy-binding "$APP_SA" --member="user:$ME" \
+  --role=roles/iam.serviceAccountTokenCreator --format=none || stop "You cannot test as the app yet"
+cat &gt; stock.json &lt;&lt;'END_OF_STOCK'
+{
+  "PW-100": {"quantity": 42, "arrives_in_days": 1},
+  "PW-200": {"quantity": 7, "arrives_in_days": 1},
+  "PW-300": {"quantity": 0},
+  "PW-400": {"quantity": 15, "arrives_in_days": 2}
+}
+END_OF_STOCK
+make_bucket() {
+  gcloud storage buckets describe "gs://$BUCKET" --format='value(name)' \
+    || gcloud storage buckets create "gs://$BUCKET" --location="$REGION" \
+         --uniform-bucket-level-access --public-access-prevention
+}
+try 6 make_bucket || stop "The private bucket was not created"
+try 6 gcloud storage cp stock.json "gs://$BUCKET/stock.json" || stop "The stock file was not copied"
+try 12 gcloud storage buckets add-iam-policy-binding "gs://$BUCKET" --member="serviceAccount:$RUN_SA" \
+  --role=roles/storage.objectViewer --format=none || stop "Part Finder may not read the stock file yet"
+
+say "6 of 8  Part Finder (3 to 5 minutes, a good time to set your spend cap)"
+cat &gt; partfinder/Dockerfile &lt;&lt;'END_OF_DOCKERFILE'
+FROM python:3.12-slim
+ENV PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY main.py .
+CMD ["python", "main.py"]
+END_OF_DOCKERFILE
+cat &gt; partfinder/main.py &lt;&lt;'END_OF_APP'
+"""Part Finder: is this part in stock? Writes one line of JSON to the logs for every answer."""
+import json
+import os
+import urllib.error
+import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+REVISION = os.environ.get("K_REVISION", "local")  # Cloud Run fills this in
+TOKEN_URL = "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token"
+PROJECT = os.environ.get("PROJECT_ID", "")
+STOCK_URL = f"https://storage.googleapis.com/storage/v1/b/{os.environ.get('BUCKET', '')}/o/stock.json?alt=media"
+
+
+def fetch(url, headers):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=10) as r:
+        return json.load(r)
+
+
+def load_stock():
+    # Google hands the service a short-lived token for whichever identity it runs as.
+    token = fetch(TOKEN_URL, {"Metadata-Flavor": "Google"})["access_token"]
+    return fetch(STOCK_URL, {"Authorization": f"Bearer {token}"})
+
+
+def log(severity, message, trace, **fields):
+    # One JSON object per line. Cloud Logging turns each field into something you can search.
+    line = {"severity": severity, "message": message, **fields}
+    if PROJECT and trace:
+        line["logging.googleapis.com/trace"] = f"projects/{PROJECT}/traces/{trace}"
+    print(json.dumps(line), flush=True)
+
+
+def answer(part, trace):
+    if not part:
+        return 200, {"service": "Part Finder"}
+    try:
+        stock = load_stock()
+        if part not in stock:
+            log("WARNING", "unknown part", trace, part=part)
+            return 404, {"error": "unknown part"}
+        item = stock[part]
+        body = {"part": part, "in_stock": item["quantity"] &gt; 0, "arrives_in_days": item.get("arrives_in_days")}
+    except urllib.error.HTTPError as e:
+        log("ERROR", "failed", trace, part=part, why=f"stock file refused: {e.code}")
+        return 500, {"error": "something broke"}  # visitors get no details, the logs do
+    except Exception as e:
+        log("ERROR", "failed", trace, part=part, why=f"{type(e).__name__}: {e}")
+        return 500, {"error": "something broke"}
+    log("INFO", "answered", trace, part=part)
+    return 200, body
+
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        trace = self.headers.get("X-Cloud-Trace-Context", "").split("/")[0]
+        status, body = answer(self.path.strip("/").upper(), trace)
+        body["served_by"] = REVISION
+        data = json.dumps(body).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+
+class Server(ThreadingHTTPServer):
+    request_queue_size = 128  # the default of 5 drops visitors when many arrive at once
+
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", "8080"))
+    Server(("0.0.0.0", port), Handler).serve_forever()
+END_OF_APP
+deploy() {
+  gcloud run deploy partfinder --source partfinder --project="$PROJECT_ID" --region="$REGION" --quiet \
+    --service-account="$RUN_SA" --set-env-vars="BUCKET=$BUCKET,PROJECT_ID=$PROJECT_ID" \
+    --no-allow-unauthenticated --max-instances=2
+}
+if ! try 1 deploy; then
+  echo "The first build was refused. Giving the builder its role, then trying again."
+  NUMBER=$(gcloud projects describe "$PROJECT_ID" --format='value(projectNumber)' 2&gt;&gt; "$LOG")
+  try 6 gcloud projects add-iam-policy-binding "$PROJECT_ID" --role=roles/run.builder --condition=None \
+    --member="serviceAccount:$NUMBER-compute@developer.gserviceaccount.com" --format=none \
+    || stop "The builder did not get its role"
+  sleep 60
+  try 2 deploy || stop "Part Finder was not deployed"
+fi
+try 6 gcloud run services add-iam-policy-binding partfinder --project="$PROJECT_ID" --region="$REGION" \
+  --member="serviceAccount:$APP_SA" --role=roles/run.invoker --format=none || stop "The app was not let in"
+
+say "7 of 8  The agent library, one exact version"
+ADK=2.17.1
+have_adk() { .venv/bin/python -c "from importlib.metadata import version as v; assert v('google-adk') == '$ADK'"; }
+get_adk() { have_adk || { python3 -m venv .venv &amp;&amp; .venv/bin/pip install -q "google-adk==$ADK" &amp;&amp; have_adk; }; }
+try 3 get_adk || stop "The agent library was not installed. It needs Python 3.11 or newer"
+echo "google-adk $ADK is ready"
+
+say "8 of 8  Ask Part Finder one question, as the technician app"
+URL=$(gcloud run services describe partfinder --project="$PROJECT_ID" --region="$REGION" --format='value(status.url)' 2&gt;&gt; "$LOG")
+for i in $(seq 30); do
+  ID_TOKEN=$(gcloud auth print-identity-token --impersonate-service-account="$APP_SA" \
+    --audiences="$URL" --include-email 2&gt;&gt; "$LOG")
+  answer=$(curl -sf -H "Authorization: Bearer $ID_TOKEN" "$URL/PW-100") &amp;&amp; break
+  answer=""; sleep 10
+done
+[ -n "$answer" ] || stop "Part Finder is up but did not answer the app"
+echo "$answer"
+echo
+echo "REBUILT. In this terminal, now run: source ~/pellworth-desk/env.sh"
+END_OF_FILE</span></div></div><div class="step"><p><strong>Run it.</strong> It asks two questions: is this your personal account, and which billing account should pay? Then it works alone for about five to ten minutes. When it reaches <code>6 of 8</code>, do step 4 while you wait.</p><div class="prompt-box good"><span class="label">Run on its own</span>bash ~/pellworth-desk/rebuild.sh</div></div><div class="step"><p><strong>Set the Gemini spend cap, by hand.</strong> Open <a href="https://console.cloud.google.com/billing/budgets">Budgets and alerts</a>, choose your personal billing account, and click <strong>Create new budget</strong>. Then: <strong>Spend cap enforcement</strong> and the name <code>pellworth-desk-cap</code>; one project, <strong>Pellworth Desk</strong>; one service, <strong>Gemini Enterprise Agent Platform</strong>; target amount about five US dollars, in your billing currency; <strong>Finish</strong>.</p></div><div class="step"><p><strong>Save the agent.</strong> Wait for <code>REBUILT</code> first. Read the file before you go on: two ordinary Python functions, then one <code>Agent</code> that lists them. ADK reads each function's name, types and description, and tells Gemini about them.</p><div class="prompt-box good"><span class="label">The agent, in two files</span><span class="long" tabindex="0">cat &gt; ~/pellworth-desk/desk/__init__.py &lt;&lt;'END_OF_FILE'
+from . import agent
+END_OF_FILE
+cat &gt; ~/pellworth-desk/desk/agent.py &lt;&lt;'END_OF_FILE'
+"""The Pellworth repair desk, version 1: one agent and two tools."""
+import json
+import os
+import subprocess
+import urllib.error
+import urllib.parse
+import urllib.request
+from functools import lru_cache
+from pathlib import Path
+
+from google.adk import Agent
+from google.genai import types
+
+MOST_PER_ORDER = 10  # a rule in code. No message can talk its way past it.
+DRAFTS = Path.home() / "pellworth-desk" / "drafts.jsonl"
+
+
+@lru_cache
+def sign_in():
+    """Where Part Finder lives, and a one-hour pass to get in as the technician app."""
+    def gcloud(*args):
+        return subprocess.run(["gcloud", *args], capture_output=True, text=True, check=True).stdout.strip()
+    url = gcloud("run", "services", "describe", "partfinder", f"--project={os.environ['PROJECT_ID']}",
+                 f"--region={os.environ['REGION']}", "--format=value(status.url)")
+    return url, gcloud("auth", "print-identity-token", f"--impersonate-service-account={os.environ['APP_SA']}",
+                       f"--audiences={url}", "--include-email")
+
+
+def check_stock(part: str) -&gt; dict:
+    """Is one part in stock, and how many days does delivery take?
+
+    Args:
+        part: A part number, such as PW-100
+    """
+    try:
+        url, token = sign_in()
+        request = urllib.request.Request(f"{url}/{urllib.parse.quote(part, safe='')}",
+                                         headers={"Authorization": f"Bearer {token}"})
+        with urllib.request.urlopen(request, timeout=30) as r:
+            body = json.load(r)
+        return {"part": body["part"], "in_stock": body["in_stock"], "arrives_in_days": body["arrives_in_days"]}
+    except urllib.error.HTTPError as e:
+        return {"error": "no part with this number" if e.code == 404 else "the stock system is not answering"}
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError):
+        return {"error": "the stock system is not answering"}  # a crash here would stop the whole agent
+
+
+def draft_order(part: str, quantity: int, site: str) -&gt; dict:
+    """Prepare an order for a person to approve. This does not order anything.
+
+    Args:
+        part: A part number, such as PW-100
+        quantity: How many pieces
+        site: Where to send it
+    """
+    if type(quantity) is not int or not 1 &lt;= quantity &lt;= MOST_PER_ORDER:
+        return {"refused": f"orders are limited to 1 to {MOST_PER_ORDER} pieces"}
+    stock = check_stock(part)
+    if not stock.get("in_stock"):
+        return {"refused": stock.get("error", "this part is not in stock")}
+    draft = {"part": stock["part"], "quantity": quantity, "site": site, "status": "waiting for a person"}
+    with DRAFTS.open("a") as f:
+        f.write(json.dumps(draft) + "\n")
+    return draft
+
+
+root_agent = Agent(
+    name="desk",
+    model="gemini-3.8-flash",
+    instruction=("You help technicians at Pellworth Parts. Use check_stock for any question about stock or delivery. "
+                 "When someone asks for an order, call draft_order; the system decides whether to allow it. "
+                 "A draft is not an order: say that a person still has to approve it. "
+                 "Answer in one or two short sentences."),
+    tools=[check_stock, draft_order],
+    generate_content_config=types.GenerateContentConfig(
+        thinking_config=types.ThinkingConfig(thinking_level="low")),
+)
+END_OF_FILE</span></div></div><div class="step"><p><strong>Ask, and read the record.</strong> This script asks the agent one question and prints every step with its time. Before you run it: how many times will Gemini be called?</p><div class="prompt-box good"><span class="label">The recorder</span><span class="long" tabindex="0">cat &gt; ~/pellworth-desk/ask.py &lt;&lt;'END_OF_FILE'
+"""Ask the desk one question, and write down everything that happened.
+Run it with a question: ask.py "Do you have PW-100?" """
+import argparse
+import asyncio
+import json
+import logging
+import os
+import sys
+import time
+from pathlib import Path
+
+if not os.environ.get("PROJECT_ID") or os.environ.get("GOOGLE_CLOUD_PROJECT") != os.environ["PROJECT_ID"]:
+    sys.exit("Run this first: source ~/pellworth-desk/env.sh")
+
+from google.adk.agents.invocation_context import LlmCallsLimitExceededError
+from google.adk.agents.run_config import RunConfig, ToolThreadPoolConfig
+from google.adk.runners import InMemoryRunner
+from google.genai import errors, types
+
+from desk.agent import root_agent, sign_in
+
+logging.disable(logging.CRITICAL)  # this script reports problems itself, without your project ID
+RECORD = Path.home() / "pellworth-desk" / "record.jsonl"
+
+parser = argparse.ArgumentParser()
+parser.add_argument("question")
+parser.add_argument("--limit", type=int, default=5, help="most model calls for one question (ADK's own default is 500)")
+parser.add_argument("--one-by-one", action="store_true", help="run lookups one after another, as ADK does by default")
+args = parser.parse_args()
+if args.limit &lt; 1:
+    sys.exit("The limit must be 1 or more. In ADK, 0 means no limit at all")
+
+
+def who_did(part):
+    """ADK records every step under the agent's name, so work out who really acted."""
+    if part.function_response is None:
+        return "Gemini"
+    error = str((part.function_response.response or {}).get("error", ""))
+    return "ADK" if error.startswith("Invoking `") else "Your code"
+
+
+async def ask():
+    log = {"question": args.question, "one_by_one": args.one_by_one, "limit": args.limit,
+           "steps": [], "sent": [], "back": 0, "lookups": [], "end": "answered"}
+    runner = InMemoryRunner(agent=root_agent, app_name="desk")
+    session = await runner.session_service.create_session(app_name="desk", user_id="technician")
+    config = RunConfig(max_llm_calls=args.limit,
+                       tool_thread_pool_config=None if args.one_by_one else ToolThreadPoolConfig(max_workers=4))
+    start = before = time.perf_counter()
+    try:
+        async for event in runner.run_async(user_id="technician", session_id=session.id,
+                                            new_message=types.UserContent(args.question), run_config=config):
+            now, parts = time.perf_counter(), (event.content.parts if event.content else None) or []
+            if event.usage_metadata:
+                u = event.usage_metadata
+                log["sent"].append(u.prompt_token_count or 0)
+                log["back"] += (u.thoughts_token_count or 0) + (u.candidates_token_count or 0)
+            for part in parts:
+                step = {"at": round(now - start, 2), "who": who_did(part)}
+                if part.function_call:
+                    step |= {"does": "asks", "tool": part.function_call.name, "with": part.function_call.args}
+                elif part.function_response:
+                    step |= {"does": "returns", "tool": part.function_response.name, "result": part.function_response.response}
+                elif part.text and not part.thought:
+                    step |= {"does": "answers", "text": part.text.strip()}
+                else:
+                    continue
+                log["steps"].append(step)
+                detail = step.get("text") or f"{step['tool']} {json.dumps(step.get('with', step.get('result')))}"
+                print(f"{step['at']:&gt;6.2f} s  {step['who']:&lt;10}{step['does']:&lt;8} {detail}")
+            if sum(p.function_response is not None for p in parts) &gt; 1:
+                log["lookups"].append(round(now - before, 2))
+            before = now
+    except LlmCallsLimitExceededError:
+        log["end"] = "limit"
+        print(f"{time.perf_counter() - start:&gt;6.2f} s  ADK       stops    the model call limit ({args.limit}) was reached")
+    return log
+
+
+try:
+    sign_in()  # before the clock starts
+except Exception:
+    sys.exit("Part Finder did not let us in. Wait a minute and try again")
+print(f"        Technician asks     {args.question}")
+for attempt in range(6):
+    try:
+        log = asyncio.run(ask())
+        break
+    except errors.APIError as e:
+        if e.code == 403 and attempt &lt; 5:  # a new project can need a few minutes
+            print("Gemini is not ready for this project yet, waiting 30 seconds")
+            time.sleep(30)
+            continue
+        sys.exit(f"Gemini said no ({e.code}): {str(e).replace(os.environ['PROJECT_ID'], 'YOUR-PROJECT')[:300]}")
+
+with RECORD.open("a") as f:
+    f.write(json.dumps(log) + "\n")
+print(f"\nModel calls: {len(log['sent'])}. Tokens sent each time: {', '.join(map(str, log['sent']))}")
+if log["lookups"]:
+    print(f"Lookups asked for together took {log['lookups'][0]:.2f} s, "
+          f"{'one after another' if args.one_by_one else 'at the same time'}")
+print(f"Cost: ${(sum(log['sent']) * 1.5 + log['back'] * 7.5) / 1e6:.4f} at the prices from 1 January")
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">Two parts in one question</span>source ~/pellworth-desk/env.sh
+~/pellworth-desk/.venv/bin/python ~/pellworth-desk/ask.py "Do you have PW-100 and PW-300 in stock?"</div></div><div class="step"><p><strong>Test your rules.</strong> Ask for far too many, then for a sensible amount. In each record, find the line that says <code>Your code</code>. That is where the decision was made. The second order becomes a draft that waits for a person.</p><div class="prompt-box good"><span class="label">Too many</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/ask.py "Please order 500 of PW-100 for the Tuas site"</div><div class="prompt-box good"><span class="label">A sensible order</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/ask.py "Please order 2 of PW-100 for the Tuas site"</div></div><div class="step"><p><strong>Prove it.</strong> This check only reads. It prints no project IDs, billing IDs or addresses, so its output is safe to share. You want <code>10 of 10 ready</code>.</p><div class="prompt-box good"><span class="label">The check</span><span class="long" tabindex="0">cat &gt; ~/pellworth-desk/check1.py &lt;&lt;'END_OF_FILE'
+"""Session 1 check. It only reads, and prints no project IDs, billing IDs, addresses or tokens."""
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+LAB = Path.home() / "pellworth-desk"
+GEMINI_PLATFORM = "services/C7E2-9256-1C43"  # billing service ID, from Google's spend cap docs
+APIS = {"run.googleapis.com", "cloudbuild.googleapis.com", "artifactregistry.googleapis.com",
+        "billingbudgets.googleapis.com", "aiplatform.googleapis.com"}
+if "PROJECT_ID" not in os.environ:
+    sys.exit("Run this first: source ~/pellworth-desk/env.sh")
+project, region, billing, run_sa, app_sa = (
+    os.environ[k] for k in ("PROJECT_ID", "REGION", "BILLING_ACCOUNT", "RUN_SA", "APP_SA"))
+passed = 0
+
+
+def gcloud(*args):
+    """The command's output, or None if it failed. A failure must never count as a pass."""
+    r = subprocess.run(["gcloud", *args], capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+def as_json(*args):
+    out = gcloud(*args, "--format=json")
+    return json.loads(out) if out else {}
+
+
+def fetch(url, token=None, **headers):
+    """(status, parsed body). Status 0 means no answer at all."""
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
+            return r.status, json.load(r)
+    except urllib.error.HTTPError as e:
+        return e.code, {}
+    except (OSError, ValueError):
+        return 0, {}
+
+
+def report(ok, good, bad, fix):
+    global passed
+    passed += bool(ok)
+    print(f"PASS  {good}" if ok else f"TODO  {bad}\n      {fix}")
+
+
+info = as_json("projects", "describe", project)
+paid = gcloud("billing", "projects", "describe", project, "--format=value(billingEnabled)")
+report(info.get("lifecycleState") == "ACTIVE" and paid == "True",
+       "The project is active and billing is linked", "The project or its billing is missing",
+       "Run rebuild.sh again")
+
+on = set((gcloud("services", "list", "--enabled", f"--project={project}", "--format=value(config.name)") or "").split())
+report(APIS &lt;= on, "The products are on, Gemini included",
+       "Still off: " + ", ".join(sorted(APIS - on)), "Run rebuild.sh again")
+
+status, data = fetch(f"https://billingbudgets.googleapis.com/v1/billingAccounts/{billing}/budgets?pageSize=100",
+                     gcloud("auth", "print-access-token"), **{"x-goog-user-project": project})
+alert, cap = False, None
+for b in data.get("budgets", []):
+    f = b.get("budgetFilter", {})
+    if f.get("projects") not in ([f"projects/{project}"], [f"projects/{info.get('projectNumber')}"]):
+        continue
+    state = b.get("spendCap", {}).get("outputState")
+    if state and f.get("services") == [GEMINI_PLATFORM]:
+        cap = state
+    elif not state and f.get("creditTypesTreatment") == "EXCLUDE_ALL_CREDITS" and b.get("thresholdRules"):
+        alert = True
+unread = "" if status == 200 else f" (could not read your budgets: {status})"
+report(alert, "A budget alert watches this project, before credits", "No budget alert" + unread, "Run rebuild.sh again")
+report(cap in ("CONFIGURED", "ENFORCED"),
+       "The Gemini spend cap is armed" + (", and is pausing Gemini right now" if cap == "ENFORCED" else ""),
+       ("No Gemini spend cap for this project" if cap is None else f"The spend cap is not armed: {cap}") + unread,
+       "Do the spend cap step again: this project, one service, Gemini Enterprise Agent Platform")
+
+svc = as_json("run", "services", "describe", "partfinder", f"--project={project}", f"--region={region}")
+url = svc.get("status", {}).get("url", "")
+identity = svc.get("spec", {}).get("template", {}).get("spec", {}).get("serviceAccountName")
+stranger = fetch(f"{url}/PW-100")[0] if url else 0
+app_status, app_body = 0, {}
+for _ in range(3 if url else 0):
+    token = gcloud("auth", "print-identity-token", f"--impersonate-service-account={app_sa}",
+                   f"--audiences={url}", "--include-email")
+    app_status, app_body = fetch(f"{url}/PW-100", token) if token else (0, {})
+    if app_status == 200:
+        break
+    time.sleep(10)
+report(identity == run_sa and stranger == 403 and app_status == 200 and app_body.get("in_stock") is True,
+       "Part Finder is back: it answers the app and refuses strangers",
+       f"Part Finder is not right (app got {app_status}, stranger got {stranger})", "Run rebuild.sh again")
+
+try:
+    adk = subprocess.run([str(LAB / ".venv/bin/python"), "-c", "from importlib.metadata import version; print(version('google-adk'))"],
+                         capture_output=True, text=True).stdout.strip()
+except OSError:
+    adk = ""
+report(adk == "2.17.1" and os.environ.get("GOOGLE_CLOUD_PROJECT") == project, "ADK 2.17.1 is ready, and points at this project",
+       f"ADK is not ready (found {adk or 'nothing'})", "Run rebuild.sh again, then source env.sh")
+
+
+def lines(name):
+    try:
+        return [json.loads(x) for x in (LAB / name).read_text().splitlines()]
+    except (OSError, ValueError):
+        return []
+
+
+talks, drafts = lines("record.jsonl"), lines("drafts.jsonl")
+together = [t for t in talks if t["lookups"] and t["end"] == "answered"
+            and sum(s["does"] == "returns" and "in_stock" in (s["result"] or {}) for s in t["steps"]) &gt; 1]
+report(together, "Two lookups in one step, both answered and on the record", "No question used two lookups at once",
+       "Run the two-part question again")
+asked = [(s, r) for t in talks for s, r in zip(t["steps"], t["steps"][1:]) if s.get("tool") == "draft_order" and s["does"] == "asks"]
+big = [r for s, r in asked if isinstance(s["with"].get("quantity"), (int, float)) and s["with"]["quantity"] &gt; 10]
+report(big and all("refused" in (r.get("result") or {}) for r in big), "The order for 500 was refused by your code",
+       "Gemini has not asked for the big order yet", "Run the order for 500 again")
+made = [r for _, r in asked if (r.get("result") or {}).get("status")]
+report(drafts and len(drafts) == len(made) and all(d["status"] == "waiting for a person" and 1 &lt;= d["quantity"] &lt;= 10 for d in drafts),
+       "The small order is a draft, waiting for a person", "The drafts on file do not match the record" if drafts else "No draft yet",
+       "Run the small order again" if not drafts else "Delete drafts.jsonl and record.jsonl, then ask the three questions again")
+
+keys = [k for k in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "GOOGLE_APPLICATION_CREDENTIALS") if os.environ.get(k)]
+key_files = [p for p in LAB.glob("*.json") if '"private_key"' in p.read_text(errors="ignore")]
+report(not keys and not key_files, "No API key and no key file in use",
+       "A key is lying around: " + ", ".join(keys + [p.name for p in key_files]), "Unset it or delete it")
+
+print(f"\n{passed} of 10 ready")
+print("\nYour numbers so far, safe to share:")
+for t in talks:
+    print(f"  {len(t['sent'])} model calls, tokens sent {t['sent']}, back {t['back']}"
+          + (f", lookups {t['lookups'][0]:.2f} s {'one by one' if t['one_by_one'] else 'together'}" if t["lookups"] else "")
+          + (", stopped by the limit" if t["end"] == "limit" else ""))
+sys.exit(passed != 10)
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">Check everything</span>python3 ~/pellworth-desk/check1.py</div></div></div>
+    <div class="callout tip"><p><strong>If something fails.</strong> If the rebuild stops, read its last lines, fix that one thing and run it again: it skips what is already done. If it cannot create the project, you may have reached your project limit, because deleted projects count for 30 days. If the recorder says no with code 401, or mentions credentials, run <code>gcloud auth application-default login</code> and try again. If Gemini answers without asking for a tool, ask the same question once more. Before you share anything except the records and the check, remove your email, project ID and billing ID.</p></div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 2</h2><span class="tag exercise">15 min</span></div>
+    <ol>
+      <li><strong>Measure the turns.</strong> Ask the two-part question again with ADK's own default. Compare the lookup time with your first run.
+      <div class="prompt-box good"><span class="label">One after another</span>source ~/pellworth-desk/env.sh
+~/pellworth-desk/.venv/bin/python ~/pellworth-desk/ask.py --one-by-one "Do you have PW-100 and PW-300 in stock?"</div></li>
+      <li><strong>Leave something out.</strong> Do not say how many. Read who answers first: Gemini, ADK or your code?
+      <div class="prompt-box good"><span class="label">A vague order</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/ask.py "Order some PW-100 for the Tuas site"</div></li>
+      <li><strong>Set the limit too low.</strong> Allow one model call. The lookups run, but what does the technician get?
+      <div class="prompt-box good"><span class="label">One call only</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/ask.py --limit 1 "Do you have PW-100 and PW-300 in stock?"</div></li>
+      <li><strong>Leave it running.</strong> Keep the project for session 2. Part Finder scales to zero, and you pay for Gemini only when you call it.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+    <p>Clear all three and session 1 gets stamped in your passport.</p>
+    <div class="quiz-q" data-answer="2"><p class="qtext">1 · The record shows: Gemini asks for draft_order with 500 pieces, then a refusal. Who refused?</p><button class="qopt" type="button">A · Gemini, because of its instructions</button><button class="qopt" type="button">B · ADK, because 500 is too many</button><button class="qopt" type="button">C · Your code, because of a rule in the tool</button><button class="qopt" type="button">D · The person who approves orders</button><p class="qwhy">Gemini only asked. ADK checks that the fields are there, not whether 500 is sensible. The limit is a line in your tool, so no wording can talk its way past it.</p></div><div class="quiz-q" data-answer="1"><p class="qtext">2 · The stock system goes down, and your tool does not catch the error. What does ADK do?</p><button class="qopt" type="button">A · Tells Gemini, which apologises</button><button class="qopt" type="button">B · Stops the whole answer</button><button class="qopt" type="button">C · Tries the tool again until it works</button><button class="qopt" type="button">D · Skips the tool and goes on</button><p class="qwhy">An uncaught error ends the run, and the technician gets nothing. Catch it in the tool and return plain words, and Gemini can still give an honest answer.</p></div><div class="quiz-q" data-answer="3"><p class="qtext">3 · You leave ADK's settings alone, and Gemini keeps asking for the same lookup. How many model calls can one question make?</p><button class="qopt" type="button">A · 5</button><button class="qopt" type="button">B · 10</button><button class="qopt" type="button">C · There is no limit</button><button class="qopt" type="button">D · 500</button><p class="qwhy">ADK's default is 500 model calls per question, and each one sends the whole conversation again. The lab sets 5.</p></div>
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+    <div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">How to define an agent</span><span class="note"><a href="https://adk.dev/agents/llm-agents/">Google docs</a>, read 25 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Turning functions into tools</span><span class="note"><a href="https://adk.dev/tools-custom/function-tools/">Google docs</a>, read 25 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Events: what the record is made of</span><span class="note"><a href="https://adk.dev/events/">Google docs</a>, read 25 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Run settings, including the call limit</span><span class="note"><a href="https://adk.dev/runtime/runconfig/">Google docs</a>, read 25 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Running lookups at the same time</span><span class="note"><a href="https://adk.dev/tools-custom/performance/">Google docs</a>, read 25 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Using ADK with a Google Cloud sign-in</span><span class="note"><a href="https://adk.dev/get-started/google-cloud/">Google docs</a>, read 25 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Running an agent from the command line</span><span class="note"><a href="https://adk.dev/runtime/command-line/">Google docs</a>, read 25 December 2026</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Pellworth Parts</span><span class="note">Constructed example; the company, its trial and its stock are invented</span></div></div>
+    <p>The defaults in Part 2 were also measured by running ADK 2.17.1 on 25 December 2026. Helps with the Professional Agentic Architect exam, section 3.1, on building custom agents with ADK. For the ideas behind agents, see <a href="https://phoebefu6.github.io/learn-ai-agents-with-phoebe/">AI Agents</a>.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 1 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2"><div class="cheat-item"><b>Three actors</b><span>Gemini asks. ADK carries. Your tools act.</span></div><div class="cheat-item"><b>Rules</b><span>Put them in the tool, not only in the instructions.</span></div><div class="cheat-item"><b>Errors</b><span>Catch them in the tool and return plain words.</span></div><div class="cheat-item"><b>Call limit</b><span>max_llm_calls. The default is 500; 0 means no limit.</span></div><div class="cheat-item"><b>Lookups together</b><span>tool_thread_pool_config. Without it, ordinary tools take turns.</span></div><div class="cheat-item"><b>Every new session</b><span>source ~/pellworth-desk/env.sh</span></div></div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>Your agent answers well, then forgets everything when the program stops. In session 2 you decide what it should remember, for how long, and how to remove a memory that is wrong.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 1 of 6 · learn-adk-agents-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="../index.html">← Course home</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/record-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

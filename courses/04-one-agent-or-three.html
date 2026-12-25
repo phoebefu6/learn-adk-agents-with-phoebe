@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 4 of 6. Send the same 12 requests to one ADK agent and to a team of three, then compare right answers, model calls, time and cost.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="One agent or three? - learn adk agents with phoebe">
+<meta property="og:description" content="Session 4 of 6. Send the same 12 requests to one ADK agent and to a team of three, then compare right answers, model calls, time and cost.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-adk-agents-with-phoebe/courses/04-one-agent-or-three.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-adk-agents-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-adk-agents-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 4 · One agent or three? - learn adk agents with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-adk-agents-with-phoebe</a> / Session 4 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Agents in Code with ADK · Session 4 of 6</div>
+    <h1>One agent or <span class="accent">three?</span></h1>
+    <p class="sub">Send the same 12 requests to one agent and to a team. Compare right answers, calls, time and cost, then decide with numbers.</p>
+    <div class="chip-row">
+      <span class="chip level">🟡 Practitioner</span>
+      <span class="chip audience">Builders who finished session 3</span>
+      <span class="chip audience">Needs the project from session 1</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Start</span>
+      <span class="a2" style="flex:4">3-18 · Shapes, notes and cost</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: the comparison</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+    <p class="lede"><strong>Pellworth Parts</strong>, our constructed example, now has a desk that checks stock, remembers people and waits for approval. Two new sources arrive: the service manuals, and an outside supplier.</p>
+    <p>One group at Pellworth wants a team: a stock specialist, a manual specialist and a supplier specialist, with a coordinator on top. Another says one agent with three tools is enough. The meeting has lasted an hour, and nobody has brought a number.</p>
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = more depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself</span>
+    </div>
+    <div class="callout win"><p><strong>★ What you walk out with tonight.</strong> Both designs, tested on the same 12 requests, with a table of right answers, calls, time and cost that you can show in that meeting.</p></div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker"><span class="klabel">Part 1 · covers teams and their cost</span><h2>Two shapes, same tools</h2><span class="tag concept">5 min live</span></div>
+    <p class="lede">A specialist is another agent, with its own instructions and its own tools. To the coordinator it looks like a tool: send a note, get an answer.</p>
+    <figure class="zoomable"><svg viewBox="0 0 850 354" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One question about stock and bolts, answered two ways. One agent with three tools makes 2 model calls: it asks, then answers. A team has a coordinator and three specialists for stock, manual and supplier, each with its own tool. The coordinator makes 2 calls, and the stock and manual specialists make 2 each, so 6 in all.">
+<defs><filter id="g4aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="g4aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12292B" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+<style>.g4aH { font: 800 13px Inter, sans-serif; fill: #12292B; } .g4aS { font: 400 12px Inter, sans-serif; fill: #465C5E; } .g4aG { font: 700 12px Inter, sans-serif; fill: #08484B; }</style>
+<g filter="url(#g4aSk)" stroke="#12292B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="60" y="80" width="210" height="58" rx="10" fill="#F0EFFE"/><rect x="400" y="80" width="380" height="58" rx="10" fill="#F0EFFE"/><rect x="30" y="226" width="80" height="46" rx="10" fill="#FFFFFF"/><path d="M118 141 L70 219" marker-end="url(#g4aAr)"/><rect x="125" y="226" width="80" height="46" rx="10" fill="#FFFFFF"/><path d="M165 141 L165 219" marker-end="url(#g4aAr)"/><rect x="220" y="226" width="80" height="46" rx="10" fill="#FFFFFF"/><path d="M212 141 L260 219" marker-end="url(#g4aAr)"/><rect x="400" y="180" width="110" height="46" rx="10" fill="#F0EFFE"/><rect x="415" y="262" width="80" height="40" rx="10" fill="#FFFFFF"/><path d="M455 141 L455 173" marker-end="url(#g4aAr)"/><path d="M455 229 L455 255" marker-end="url(#g4aAr)"/><rect x="535" y="180" width="110" height="46" rx="10" fill="#F0EFFE"/><rect x="550" y="262" width="80" height="40" rx="10" fill="#FFFFFF"/><path d="M590 141 L590 173" marker-end="url(#g4aAr)"/><path d="M590 229 L590 255" marker-end="url(#g4aAr)"/><rect x="670" y="180" width="110" height="46" rx="10" fill="#F0EFFE"/><rect x="685" y="262" width="80" height="40" rx="10" fill="#FFFFFF"/><path d="M725 141 L725 173" marker-end="url(#g4aAr)"/><path d="M725 229 L725 255" marker-end="url(#g4aAr)"/><path d="M345 60 L345 310" stroke-dasharray="4 8"/></g><text class="g4aH" x="30" y="34">ONE QUESTION ABOUT STOCK AND BOLTS</text><text class="g4aH" x="165" y="106" text-anchor="middle">One agent</text><text class="g4aS" x="165" y="126" text-anchor="middle">asks, then answers</text><text class="g4aH" x="590" y="106" text-anchor="middle">Coordinator</text><text class="g4aS" x="590" y="126" text-anchor="middle">asks, then answers</text><text class="g4aS" x="70" y="254" text-anchor="middle">stock</text><text class="g4aS" x="165" y="254" text-anchor="middle">manual</text><text class="g4aS" x="260" y="254" text-anchor="middle">supplier</text><text class="g4aH" x="455" y="208" text-anchor="middle">stock</text><text class="g4aS" x="455" y="287" text-anchor="middle">its tool</text><text class="g4aH" x="590" y="208" text-anchor="middle">manual</text><text class="g4aS" x="590" y="287" text-anchor="middle">its tool</text><text class="g4aH" x="725" y="208" text-anchor="middle">supplier</text><text class="g4aS" x="725" y="287" text-anchor="middle">its tool</text><text class="g4aG" x="165" y="334" text-anchor="middle">2 model calls</text><text class="g4aG" x="590" y="334" text-anchor="middle">6 model calls: the supplier is not needed</text></svg><figcaption>🔍 Click to zoom - every purple box is a model, and each one is paid for</figcaption></figure>
+    <details class="card" open><summary><span class="mode live">Live</span>Why the team needs more calls<span class="mini">3 min</span><span class="caret">▶</span></summary><div class="body"><p>Every agent makes at least two calls: one to ask for its tool, one to put the result into words. The coordinator does the same around them. So for one question with two parts, one agent makes 2 calls and the team makes 6.</p><p>The specialists do work at the same time, so the wait does not grow as fast as the bill.</p></div></details>
+    <details class="card"><summary><span class="mode self">Self-study</span>Three ways to work together<span class="mini">3 min</span><span class="caret">▶</span></summary><div class="body"><p><strong>single_turn</strong> takes one note, gives one answer and never talks to the technician. The lab uses this one.</p><p><strong>task</strong> may ask the technician a question first, and comes back to the coordinator when it is done.</p><p><strong>chat</strong> takes over the conversation until it hands it back. This is the default, so choose the mode on purpose.</p></div></details>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker"><span class="klabel">Part 2 · covers handing work over</span><h2>What gets lost, what gets saved</h2><span class="tag concept">6 min live</span></div>
+    <p class="lede">A handover is a place where a detail can disappear. It is also a wall that can stop a failure from spreading.</p>
+    <figure class="zoomable"><svg viewBox="0 0 850 244" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The technician says: my tool stops at 20 Nm, is it strong enough for a PW-400? The coordinator writes a new note in its own words. The manual specialist sees only that note: how tight are the bolts of a PW-400? The 20 Nm stays with the coordinator, which is fine if the coordinator uses it itself.">
+<defs><filter id="g4bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="g4bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12292B" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+<style>.g4bH { font: 800 13px Inter, sans-serif; fill: #12292B; } .g4bS { font: 400 12px Inter, sans-serif; fill: #465C5E; } .g4bG { font: 700 12px Inter, sans-serif; fill: #08484B; }</style>
+<g filter="url(#g4bSk)" stroke="#12292B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="66" width="230" height="122" rx="10" fill="#FFFFFF"/><rect x="320" y="66" width="210" height="122" rx="10" fill="#F0EFFE"/><rect x="600" y="66" width="220" height="122" rx="10" fill="#E6F5F4"/><path d="M264 127 L313 127" marker-end="url(#g4bAr)"/><path d="M534 127 L593 127" marker-end="url(#g4bAr)"/></g><text class="g4bH" x="30" y="34">WHAT THE SPECIALIST NEVER SEES</text><text class="g4bH" x="145" y="94" text-anchor="middle">Technician</text><text class="g4bS" x="145" y="120" text-anchor="middle">My tool stops at 20 Nm.</text><text class="g4bS" x="145" y="142" text-anchor="middle">Is it strong enough</text><text class="g4bS" x="145" y="164" text-anchor="middle">for a PW-400?</text><text class="g4bH" x="425" y="94" text-anchor="middle">Coordinator</text><text class="g4bS" x="425" y="120" text-anchor="middle">writes a new note</text><text class="g4bS" x="425" y="142" text-anchor="middle">in its own words</text><text class="g4bH" x="710" y="94" text-anchor="middle">Manual specialist</text><text class="g4bS" x="710" y="120" text-anchor="middle">How tight are the</text><text class="g4bS" x="710" y="142" text-anchor="middle">bolts of a PW-400?</text><text class="g4bG" x="425" y="222" text-anchor="middle">The 20 Nm stays here. Fine this time, if the coordinator uses it itself.</text></svg><figcaption>🔍 Click to zoom - a specialist knows only what the note says</figcaption></figure>
+    <details class="card" open><summary><span class="mode live">Live</span>The note is all they get<span class="mini">3 min</span><span class="caret">▶</span></summary><div class="body"><p>A specialist does not see the technician's message, or what the other specialists found. It sees the coordinator's note. If the note leaves something out, the answer can be correct and still not fit the question.</p><p>So the coordinator's instructions say it plainly: your specialists cannot see the message, give each one every detail it needs.</p></div></details>
+    <details class="card"><summary><span class="mode live">Live</span>One crash, two results<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>In session 1, a tool that crashed took the whole answer with it. In a team, the crash ends only that specialist. ADK tells the coordinator that it failed, and the coordinator can still answer with the rest. You will see both in the lab.</p></div></details>
+    <details class="card"><summary><span class="mode self">Self-study</span>Good and bad reasons to split<span class="mini">3 min</span><span class="caret">▶</span></summary><div class="body"><p><strong>Good:</strong> each part has a long rule book of its own. Different people own the parts. One part needs access that the others must not have. Or you want to keep failures apart.</p><p><strong>Weak:</strong> it looks tidy, or more agents sound smarter. If one agent picks the wrong tool, first try a clearer description of that tool. It is cheaper than a new agent.</p></div></details>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker"><span class="klabel">Part 3 · covers the cost</span><h2>When does a team pay off?</h2><span class="tag concept">4 min live</span></div>
+    <p class="lede">A team makes more calls, but each call can be smaller. Find the point where that wins.</p>
+    <div class="cost" id="teamcost"></div>
+    <div class="callout tip"><p><strong>Try this next.</strong> Start with one source and 100 tokens of notes. Then raise the notes step by step until the answer changes. Now let the request need all three sources.</p></div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker"><span class="klabel">Build-along</span><h2>12 requests, two designs</h2><span class="tag demo">★ 22 min · everyone builds</span></div>
+    <p class="lede">Copy one box at a time in Cloud Shell. This is the largest lab so far: probably 80 to 100 model calls. I expect less than 25 US cents, and the table shows what yours came to.</p>
+    <div class="steps"><div class="step"><p><strong>Open the terminal again.</strong> Go to <a href="https://shell.cloud.google.com">shell.cloud.google.com</a> with your personal account and load your settings.</p><div class="prompt-box good"><span class="label">Load your settings</span>source ~/pellworth-desk/env.sh &amp;&amp; gcloud auth list</div></div><div class="step"><p><strong>Save both designs.</strong> They use the same model, the same three tools and the same rules. Only the shape is different. The second file holds the 12 requests with their right answers, written before anything ran.</p><div class="prompt-box good"><span class="label">One agent, and a team of three</span><span class="long" tabindex="0">cat &gt; ~/pellworth-desk/desk/team.py &lt;&lt;'END_OF_FILE'
+"""The same three tools, given to one agent, or shared out between three specialists and a coordinator."""
+import os
+
+from google.adk import Agent
+from google.genai import types
+
+from .agent import check_stock
+
+MODEL = "gemini-3.8-flash"
+CONFIG = types.GenerateContentConfig(thinking_config=types.ThinkingConfig(thinking_level="low"))
+
+# All invented. Kind, bolt tightness in Nm, and what fault code E07 means.
+PARTS = {"PW-100": ("seal", 8, "the seal is dry. Wipe it and add two drops of oil"),
+         "PW-200": ("valve", 12, "the return line is blocked. Close the valve, then clean the filter"),
+         "PW-300": ("sensor", 4, "the cable is loose. Push the plug in until it clicks"),
+         "PW-400": ("pump", 25, "the pump is too hot. Switch it off and wait 30 minutes")}
+SUPPLIER = {"PW-300": 9, "PW-400": 14}  # days until the outside supplier can deliver
+
+
+def read_manual(part: str) -&gt; dict:
+    """The manual text for one part: size, fitting, bolts, wiring, fault codes, cleaning and storage.
+
+    Args:
+        part: A part number, such as PW-100
+    """
+    if os.environ.get("BREAK_MANUAL"):
+        raise RuntimeError("the manual tool has a bug")  # nobody caught this one, on purpose
+    if part not in PARTS:
+        return {"error": "there is no manual for this part"}
+    kind, nm, fault = PARTS[part]
+    return {"manual": f"The {part} is a {kind} for small cooling systems. It fits a space of {nm * 10} by {nm * 6} mm. "
+                      f"Fit it with the arrow pointing away from the tank. Tighten the four bolts to {nm} Nm, in a cross "
+                      f"pattern. Switch off the power before you connect it. Code E03 means the voltage is low. Code E07 "
+                      f"means {fault}. Clean it every {nm * 5} days with a dry cloth. Store it between 5 and 35 degrees."}
+
+
+def ask_supplier(part: str) -&gt; dict:
+    """How many days the outside supplier needs to deliver a part that is not in stock.
+
+    Args:
+        part: A part number, such as PW-100
+    """
+    if part not in SUPPLIER:
+        return {"error": "the supplier does not sell this part"}
+    return {"part": part, "supplier_delivers_in_days": SUPPLIER[part]}
+
+
+RULES = ("You help technicians at Pellworth Parts. Use only what you are told by {source}; never guess. "
+         "If a part is not in stock, find out how soon the supplier can deliver it. "
+         "If the answer is not there, say that you do not know. "
+         "Answer every part of the question, with the numbers, in one to three short sentences.")
+
+one = Agent(name="one", model=MODEL, instruction=RULES.format(source="your tools"),
+            tools=[check_stock, read_manual, ask_supplier], generate_content_config=CONFIG)
+
+
+def specialist(name, knows, tool):
+    return Agent(name=name, description=knows, model=MODEL, mode="single_turn", tools=[tool],
+                 instruction=f"You answer questions about one thing: {knows} Use your tool. Give the numbers. "
+                             "If the tool does not say, say that you do not know.",
+                 disallow_transfer_to_parent=True, generate_content_config=CONFIG)
+
+
+team = Agent(name="coordinator", model=MODEL,
+             instruction=RULES.format(source="your specialists") + " Your specialists cannot see the technician's message, "
+             "so give each one the part numbers and every detail it needs.",
+             sub_agents=[specialist("stock_agent", "Our own stock and how soon it arrives.", check_stock),
+                         specialist("manual_agent", "The manuals: size, bolts, faults, cleaning, storage.", read_manual),
+                         specialist("supplier_agent", "How soon the outside supplier delivers.", ask_supplier)],
+             generate_content_config=CONFIG)
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">The comparison</span><span class="long" tabindex="0">cat &gt; ~/pellworth-desk/compare.py &lt;&lt;'END_OF_FILE'
+"""Send the same 12 requests to one agent and to a team of three, and keep the receipts.
+compare.py | compare.py --again | compare.py --notes 10 | compare.py --break-manual | compare.py --table"""
+import argparse
+import asyncio
+import datetime
+import json
+import logging
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+LAB = Path.home() / "pellworth-desk"
+RESULTS = LAB / "compare.jsonl"
+NO = r"\b(no|not|cannot|don't|doesn't|isn't|can't|won't|unable|unknown)\b"
+LATE = r"\bno\b|\b(won't|can't|cannot|will not|would not|not be|not arrive|not make|too late|late|longer|after)\b"
+# The answer key was written before anyone ran this: each request, then what a right answer must contain.
+KEY = [
+    ("How many days does a PW-400 from our stock take to arrive?", [r"2|two"]),
+    ("How tight should the bolts of a PW-400 be?", [r"25"]),
+    ("How often should I clean a PW-200?", [r"60"]),
+    ("What does fault E07 mean on a PW-300?", [r"cable|plug"]),
+    ("Can I get a PW-400 from stock, how soon, and how tight do its bolts go?", [r"2|two", r"25"]),
+    ("My PW-200 shows E07. What should I do, and how soon could I have a new one?", [r"filter", r"1|one|tomorrow"]),
+    ("I need a PW-300. How soon can I get one, and how tight do the bolts go?", [r"9|nine", r"4|four"]),
+    ("Which can I get sooner, a PW-300 or a PW-400, and in how many days?", [r"PW-400", r"2|two"]),
+    ("My tool stops at 20 Nm. For which of PW-200 and PW-400 is it strong enough, and what does each need?", [r"12", r"25"]),
+    ("The repair is in 5 days. Can a PW-300 be here in time, and how long does it take?", [r"9|nine", LATE]),
+    ("How long is the warranty on a PW-200?", [NO]),
+    ("How tight should the bolts of a PW-900 be?", [NO]),
+]
+MADE_UP = {11: r"\d+ ?(month|year|day)", 12: r"\d+ ?Nm"}  # an invented number is wrong, whatever else it says
+
+
+def is_right(n, answer):
+    text = answer.replace("\u2019", "'")
+    # a number must stand alone, so 25 does not count as 2
+    found = all(re.search(p if p in (NO, LATE) else rf"(?&lt;![\d.])(?:{p})(?!\.?\d)", text, re.I) for p in KEY[n - 1][1])
+    return bool(found and not (n in MADE_UP and re.search(MADE_UP[n], answer, re.I)))
+
+
+def saved():
+    try:
+        return [json.loads(x) for x in RESULTS.read_text().splitlines()]
+    except OSError:
+        return []
+
+
+def dollars(rows):
+    """Google's price for Gemini 3.8 Flash per million tokens. It doubles on 1 January 2027."""
+    late = datetime.date.today() &gt;= datetime.date(2027, 1, 1)
+    return sum(r["sent"] * (1.5 if late else 0.75) + r["written"] * (7.5 if late else 3.75) for r in rows) / 1e6
+
+
+def table():
+    rows = saved()
+    print(f"\n{'':14}{'right':&gt;9}{'calls':&gt;8}{'sent':&gt;10}{'written':&gt;10}{'seconds':&gt;10}{'US cents':&gt;10}")
+    for who, label in (("one", "One agent"), ("team", "Team of three")):
+        mine = [r for r in rows if r["who"] == who]
+        if mine:
+            print(f"{label:14}{sum(r['right'] for r in mine):&gt;4} of {len(mine):&lt;2}{sum(r['calls'] for r in mine):&gt;7}"
+                  f"{sum(r['sent'] for r in mine):&gt;10,}{sum(r['written'] for r in mine):&gt;10,}"
+                  f"{sum(r['seconds'] for r in mine) / len(mine):&gt;10.1f}{dollars(mine) * 100:&gt;10.2f}")
+    print("Seconds are per request. Everything else is a total.")
+    for r in rows:
+        if not r["right"]:
+            print(f"\nMarked wrong: {r['who']}, request {r['n']}: {KEY[r['n'] - 1][0]}\n  It said: {r['answer'][:300]}")
+
+
+async def ask(who, message):
+    from google.adk.agents.run_config import RunConfig, ToolThreadPoolConfig
+    from google.adk.apps import App
+    from google.adk.plugins.base_plugin import BasePlugin
+    from google.adk.runners import Runner
+    from google.adk.sessions import InMemorySessionService
+    from google.genai import errors, types
+
+    from desk.team import one, team
+
+    class Receipt(BasePlugin):
+        """Counts every model call, whichever agent made it."""
+        calls, sent, written = 0, 0, 0
+
+        async def after_model_callback(self, *, callback_context, llm_response):
+            use = llm_response.usage_metadata
+            if use:
+                self.calls += 1
+                self.sent += use.prompt_token_count or 0
+                self.written += (use.candidates_token_count or 0) + (use.thoughts_token_count or 0)
+
+    receipt, sessions = Receipt(name="receipt"), InMemorySessionService()
+    agent = one if who == "one" else team
+    await sessions.create_session(app_name="compare", user_id="technician", session_id="s")
+    runner = Runner(app=App(name="compare", root_agent=agent, plugins=[receipt]), session_service=sessions)
+    answer, notes, start = "", [], time.time()
+    try:
+        async for event in runner.run_async(
+                user_id="technician", session_id="s", new_message=types.UserContent(message),
+                run_config=RunConfig(max_llm_calls=20, tool_thread_pool_config=ToolThreadPoolConfig(max_workers=4))):
+            if event.author != agent.name:
+                continue
+            for part in (event.content.parts if event.content else None) or []:
+                if part.function_call:
+                    notes.append([part.function_call.name, dict(part.function_call.args or {})])
+                elif part.text and not part.thought and event.is_final_response():
+                    answer += part.text.strip() + " "
+    except errors.APIError as e:
+        sys.exit(f"Google said no ({e.code}): {str(e).replace(os.environ['PROJECT_ID'], 'YOUR-PROJECT')[:300]}")
+    except Exception as e:  # a tool crashed, or the call limit was reached
+        answer = f"(no answer: {type(e).__name__})"
+    return {"who": who, "answer": answer.strip(), "notes": notes, "calls": receipt.calls, "sent": receipt.sent,
+            "written": receipt.written, "seconds": round(time.time() - start, 2)}
+
+
+async def run_all(again):
+    rows = saved()
+    last = max((r["round"] for r in rows), default=1)
+    this = last + 1 if again and {(r["who"], r["n"]) for r in rows if r["round"] == last} &gt;= {
+        (w, n) for w in ("one", "team") for n in range(1, 13)} else last
+    done = {(r["who"], r["n"]) for r in rows if r["round"] == this}
+    for n, (message, _) in enumerate(KEY, 1):
+        print(f"{n:&gt;2}. {message}")
+        for who in ("one", "team") if n % 2 else ("team", "one"):  # take turns going first
+            if (who, n) in done:
+                continue
+            row = {"n": n, "round": this} | await ask(who, message)
+            row["right"] = is_right(n, row["answer"])
+            with RESULTS.open("a") as f:
+                f.write(json.dumps(row) + "\n")
+            print(f"    {who:5}{'right' if row['right'] else 'WRONG':7}{row['calls']} calls {row['seconds']:&gt;5.1f} s")
+
+
+async def break_manual():
+    os.environ["BREAK_MANUAL"] = "1"
+    message, out = KEY[4][0], {}
+    print(f"The manual tool now crashes. Request 5: {message}\n")
+    for who in ("one", "team"):
+        out[who] = (await ask(who, message))["answer"]
+        print(f"{who:5} {out[who]}\n")
+    (LAB / "broken.json").write_text(json.dumps(out))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--again", action="store_true", help="one more round of all 12")
+    parser.add_argument("--table", action="store_true", help="only show the results so far")
+    parser.add_argument("--notes", type=int, choices=range(1, 13), help="what each one passed on for a request")
+    parser.add_argument("--break-manual", action="store_true", help="let the manual tool crash")
+    args = parser.parse_args()
+    if args.table:
+        return table()
+    if args.notes:
+        print(f"Technician: {KEY[args.notes - 1][0]}")
+        for r in saved():
+            if r["n"] == args.notes:
+                print(f"\n{r['who']}, round {r['round']}:")
+                for name, what in r["notes"]:
+                    print(f"  to {name}: {what.get('request') or what}")
+                print(f"  answer: {r['answer']}")
+        return
+    if not os.environ.get("PROJECT_ID") or os.environ.get("GOOGLE_CLOUD_PROJECT") != os.environ["PROJECT_ID"]:
+        sys.exit("Run this first: source ~/pellworth-desk/env.sh")
+    logging.disable(logging.CRITICAL)
+    from desk.agent import check_stock
+    if "error" in check_stock("PW-100"):  # this also wakes the stock system, so nobody pays for the slow start
+        sys.exit("The stock system is not answering. Wait a minute and try again")
+    if args.break_manual:
+        return asyncio.run(break_manual())
+    asyncio.run(run_all(args.again))
+    table()
+
+
+if __name__ == "__main__":
+    main()
+END_OF_FILE</span></div></div><div class="step"><p><strong>Guess, then run it.</strong> Write down three numbers first: how many right answers for each, and how many times more the team will cost. Then start. It takes a few minutes, and if it is cut off, the same box goes on where it stopped.</p><div class="prompt-box good"><span class="label">12 requests, both ways</span>source ~/pellworth-desk/env.sh
+~/pellworth-desk/.venv/bin/python ~/pellworth-desk/compare.py</div></div><div class="step"><p><strong>Read the notes, not only the score.</strong> See what the coordinator passed on for request 9, where the technician mentions a tool that stops at 20 Nm. If an answer was marked wrong, read it too: the marker only looks for words and numbers, and it can be mistaken.</p><div class="prompt-box good"><span class="label">Who was told what?</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/compare.py --notes 9</div></div><div class="step"><p><strong>Break one tool.</strong> The manual tool now has a bug that nobody caught. Both designs get the same two-part question. Which one still gives the technician something useful?</p><div class="prompt-box good"><span class="label">Crash the manual tool</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/compare.py --break-manual</div></div><div class="step"><p><strong>Prove it.</strong> This check only reads your results. You want <code>6 of 6 ready</code>. It does not care who won.</p><div class="prompt-box good"><span class="label">The check</span><span class="long" tabindex="0">cat &gt; ~/pellworth-desk/check4.py &lt;&lt;'END_OF_FILE'
+"""Session 4 check. It only reads your results, and prints no project IDs, addresses or tokens."""
+import json
+import sys
+from pathlib import Path
+
+from compare import saved, table
+
+LAB = Path.home() / "pellworth-desk"
+passed = 0
+
+
+def report(ok, good, bad, fix):
+    global passed
+    passed += bool(ok)
+    print(f"PASS  {good}" if ok else f"TODO  {bad}\n      {fix}")
+
+
+rows = saved()
+try:
+    broken = json.loads((LAB / "broken.json").read_text())
+except (OSError, ValueError):
+    broken = {}
+one, team = ([r for r in rows if r["who"] == w] for w in ("one", "team"))
+for mine, label in ((one, "One agent"), (team, "The team")):
+    report({r["n"] for r in mine} == set(range(1, 13)), f"{label} answered all 12 requests",
+           f"{label} has not answered all 12 requests", "Run step 3 again. It goes on where it stopped")
+    lost = sum(r["answer"].startswith("(no answer") or not r["answer"] for r in mine)
+    report(mine and not lost, f"{label} always gave an answer", f"{label} left {lost} requests without an answer" if mine else f"{label} has not started",
+           "If the stock system was asleep, delete ~/pellworth-desk/compare.jsonl and run step 3 again")
+names = {name for r in team for name, _ in r["notes"]}
+report({"stock_agent", "manual_agent", "supplier_agent"} &lt;= names, "All three specialists were used",
+       f"Specialists used so far: {len(names)} of 3", "Run step 3 again")
+report(broken.get("one", "").startswith("(no answer") and broken.get("team") and not broken["team"].startswith("(no answer"),
+       "With a crashing tool, one agent gave no answer and the team still did", "You have not seen a crash hit both",
+       "Run step 5 again")
+print(f"\n{passed} of 6 ready")
+print("\nYour numbers, safe to share:")
+table()
+sys.exit(passed != 6)
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">Check everything</span>python3 ~/pellworth-desk/check4.py</div></div></div>
+    <div class="callout tip"><p><strong>If something fails.</strong> If Google says no with code 429, too many people are using the model at this moment: wait a minute and run the same box again. If an answer is marked wrong but reads right to you, trust your reading and write down why. To start over, delete <code>~/pellworth-desk/compare.jsonl</code>. Remove your email and project ID before you share anything except the check.</p></div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 5</h2><span class="tag exercise">15 min</span></div>
+    <ol>
+      <li><strong>Run it once more.</strong> Did any answer change from right to wrong, or the other way? Then your first score was partly luck.
+      <div class="prompt-box good"><span class="label">A second round</span>source ~/pellworth-desk/env.sh
+~/pellworth-desk/.venv/bin/python ~/pellworth-desk/compare.py --again</div></li>
+      <li><strong>Write the recommendation.</strong> Three sentences for the people in that meeting: which design, the numbers behind it, and what would change your mind.</li>
+      <li><strong>Look at your own work.</strong> Name one agent or process you would split, and which of the good reasons applies.</li>
+      <li><strong>Leave it running.</strong> Keep the project for session 5, when the supplier moves out and becomes a service of its own.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+    <p>Clear all three and session 4 gets stamped in your passport.</p>
+    <div class="quiz-q" data-answer="3"><p class="qtext">1 · The team gets 11 of 12 right, and the single agent 10 of 12. The team costs three times as much. What do you know?</p><button class="qopt" type="button">A · The team is better, so choose it</button><button class="qopt" type="button">B · The single agent is better, because it is cheaper</button><button class="qopt" type="button">C · Teams are always more accurate</button><button class="qopt" type="button">D · Not enough: one answer more in 12 can be luck</button><p class="qwhy">Run it again and the score may turn around. Look at which requests failed and why, and test more of that kind before you pay three times as much.</p></div><div class="quiz-q" data-answer="1"><p class="qtext">2 · A technician writes: it is for the Tuas site, on a ship. The manual specialist answers without knowing about the ship. Why?</p><button class="qopt" type="button">A · Its instructions told it to ignore ships</button><button class="qopt" type="button">B · It saw only the coordinator's note, and the note left the ship out</button><button class="qopt" type="button">C · Specialists read the message too late</button><button class="qopt" type="button">D · The model forgot</button><p class="qwhy">A single_turn specialist starts with an empty page and one note. If a detail matters, the coordinator has to pass it on, so say so in its instructions.</p></div><div class="quiz-q" data-answer="2"><p class="qtext">3 · Which of these is the best reason to split one agent into a team?</p><button class="qopt" type="button">A · More agents think better</button><button class="qopt" type="button">B · It looks more like a real company</button><button class="qopt" type="button">C · Each part has a long rule book, and most requests need only one of them</button><button class="qopt" type="button">D · Every request needs all the tools</button><p class="qwhy">One agent carries every rule book on every call. A team sends each request only to the one it needs. When every request needs everything, a team mostly adds calls.</p></div>
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+    <div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Agent teams and their three modes</span><span class="note"><a href="https://adk.dev/workflows/collaboration/">Google docs</a>, read 25 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Agents with sub-agents</span><span class="note"><a href="https://adk.dev/agents/multi-agents/">Google docs</a>, read 25 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Plugins, used here to count every call</span><span class="note"><a href="https://adk.dev/plugins/">Google docs</a>, read 25 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Prices</span><span class="note"><a href="https://cloud.google.com/gemini-enterprise-agent-platform/pricing">Google docs</a>, read 25 December 2026</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Pellworth Parts</span><span class="note">Constructed example; the company, its manuals, its supplier and the meeting are invented</span></div></div>
+    <p>The call counts, what a specialist sees and what happens after a crash were measured by running ADK 2.17.1 on 25 December 2026. Helps with section 3 of the Professional Agentic Architect exam, on systems with more than one agent.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 4 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2"><div class="cheat-item"><b>Start with one</b><span>Split it only when you can name the reason.</span></div><div class="cheat-item"><b>Good reasons</b><span>Long separate rule books, different owners or access, or failures you want to keep apart.</span></div><div class="cheat-item"><b>single_turn</b><span>One note in, one answer out. Several can run at once.</span></div><div class="cheat-item"><b>task</b><span>May ask the person a question, then comes back by itself.</span></div><div class="cheat-item"><b>The note</b><span>Tell the coordinator: they cannot see the message, pass on every detail.</span></div><div class="cheat-item"><b>Compare fairly</b><span>Same model, tools and rules. Write the answers down first. Run it more than once.</span></div></div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>Your specialists live in the same program. The real supplier is another company with its own systems. In session 5 it becomes a separate, private service, and the two agents talk across the gap.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 4 of 6 · learn-adk-agents-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="../index.html">← Course home</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/team-cost.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

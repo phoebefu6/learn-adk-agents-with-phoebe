@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 2 of 6. Give an ADK agent three kinds of memory, restart it to see what survives, then find and delete a memory that is wrong.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="What it remembers - learn adk agents with phoebe">
+<meta property="og:description" content="Session 2 of 6. Give an ADK agent three kinds of memory, restart it to see what survives, then find and delete a memory that is wrong.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-adk-agents-with-phoebe/courses/02-what-it-remembers.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-adk-agents-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-adk-agents-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 2 · What it remembers - learn adk agents with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-adk-agents-with-phoebe</a> / Session 2 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Agents in Code with ADK · Session 2 of 6</div>
+    <h1>What it <span class="accent">remembers</span></h1>
+    <p class="sub">Give your agent three kinds of memory, restart it, and see what survives. Then find a memory that is wrong, and remove it.</p>
+    <div class="chip-row">
+      <span class="chip level">🟡 Practitioner</span>
+      <span class="chip audience">Builders who finished session 1</span>
+      <span class="chip audience">Needs the project from session 1</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Start</span>
+      <span class="a2" style="flex:4">3-18 · Three places, and forgetting</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: memory</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+    <p class="lede"><strong>Pellworth Parts</strong>, our constructed example, has a repair desk that checks stock and drafts orders. You can see who did each step. But when the program stops, the desk forgets everyone it has met.</p>
+    <p>Pellworth tried a quick fix: save everything. It worked until a colleague joked that the Tuas site was closed on Thursdays. For three weeks the desk moved Thursday deliveries to Friday. The technician complained, someone deleted the note, and the next day the desk said it again.</p>
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = more depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself</span>
+    </div>
+    <div class="callout win"><p><strong>★ What you walk out with tonight.</strong> An agent that remembers a person across restarts, a list of everything it believes about them, and a way to remove what is wrong.</p></div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker"><span class="klabel">Part 1 · covers sessions, state and memory</span><h2>Three places to remember</h2><span class="tag concept">6 min live</span></div>
+    <p class="lede">Gemini keeps nothing between calls. If the desk seems to remember, your program sent the fact again. The question is where it was kept.</p>
+    <figure class="zoomable"><svg viewBox="0 0 850 362" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three places a fact can live. The chat holds every message and step and ends with this chat. A note about the person holds one value, such as a site, and is there in every chat with them that uses the same file. Memory Bank holds short facts in plain words, chosen by Gemini, and is stored outside your program, so any copy of the program can use it.">
+<defs><filter id="g2aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="g2aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12292B" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+<style>.g2aH { font: 800 13px Inter, sans-serif; fill: #12292B; } .g2aS { font: 400 12px Inter, sans-serif; fill: #465C5E; } .g2aG { font: 700 12px Inter, sans-serif; fill: #08484B; }</style>
+<g filter="url(#g2aSk)" stroke="#12292B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="70" width="240" height="150" rx="10" fill="#FFFFFF"/><rect x="305" y="70" width="240" height="150" rx="10" fill="#E6F5F4"/><rect x="580" y="70" width="240" height="150" rx="10" fill="#F0EFFE"/><path d="M60 262 L240 262" marker-end="url(#g2aAr)"/><path d="M60 300 L515 300" marker-end="url(#g2aAr)"/><path d="M60 338 L790 338" marker-end="url(#g2aAr)"/></g><text class="g2aH" x="30" y="34">THREE PLACES A FACT CAN LIVE</text><text class="g2aH" x="150" y="102" text-anchor="middle">The chat</text><text class="g2aS" x="150" y="134" text-anchor="middle">every message and step</text><text class="g2aS" x="150" y="160" text-anchor="middle">you save it</text><text class="g2aS" x="150" y="186" text-anchor="middle">ends with this chat</text><text class="g2aH" x="425" y="102" text-anchor="middle">A note about the person</text><text class="g2aS" x="425" y="134" text-anchor="middle">one value, such as a site</text><text class="g2aS" x="425" y="160" text-anchor="middle">a tool saves it</text><text class="g2aS" x="425" y="186" text-anchor="middle">in every chat with them</text><text class="g2aH" x="700" y="102" text-anchor="middle">Memory Bank</text><text class="g2aS" x="700" y="134" text-anchor="middle">short facts in plain words</text><text class="g2aS" x="700" y="160" text-anchor="middle">Gemini picks what to keep</text><text class="g2aS" x="700" y="186" text-anchor="middle">stored outside your program</text><text class="g2aG" x="60" y="252">this chat</text><text class="g2aG" x="60" y="290">every chat that uses the same file</text><text class="g2aG" x="60" y="328">every chat, from any copy of the program</text></svg><figcaption>🔍 Click to zoom - each place lasts longer, and is harder to see into</figcaption></figure>
+    <details class="card" open><summary><span class="mode live">Live</span>Which place for which fact<span class="mini">4 min</span><span class="caret">▶</span></summary><div class="body"><p><strong>The chat</strong> is for what we are talking about now. ADK calls it a session, and sends all of it to Gemini on every call.</p><p><strong>A note about the person</strong> is for a fact you can name in advance, such as their site. A tool writes it to state under a name that starts with <code>user:</code>, and it appears in every chat with that person.</p><p><strong>Memory Bank</strong> is for what you could not name in advance. Gemini reads what was said, writes short facts, and merges them with the old ones. You do not choose the facts, so you have to check them.</p></div></details>
+    <details class="card"><summary><span class="mode self">Self-study</span>What should never be a memory<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Anything that changes without the technician saying so. Stock was true on Monday and wrong on Tuesday, so the desk is told never to answer a stock question from memory. The same goes for prices, and for who may approve an order.</p><p>Personal details need care too. Google says Memory Bank tries to leave out sensitive data, but that you should assume some may still be stored.</p></div></details>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker"><span class="klabel">Part 2 · covers wrong memories</span><h2>Forgetting is harder</h2><span class="tag concept">5 min live</span></div>
+    <p class="lede">A wrong answer is over in a minute. A wrong memory comes back in every new chat, and it sounds just as sure as a right one.</p>
+    <figure class="zoomable"><svg viewBox="0 0 850 304" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="You deleted the memory, but a wrong fact said once can sit in three places. Memory Bank no longer sends it, though it can be restored for 48 hours. The old chat still says it, and so does a note if a tool saved one. The desk can still repeat it from those two.">
+<defs><filter id="g2bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="g2bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12292B" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+<style>.g2bH { font: 800 13px Inter, sans-serif; fill: #12292B; } .g2bS { font: 400 12px Inter, sans-serif; fill: #465C5E; } .g2bG { font: 700 12px Inter, sans-serif; fill: #08484B; }</style>
+<g filter="url(#g2bSk)" stroke="#12292B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="128" width="170" height="84" rx="10" fill="#FFFFFF"/><rect x="320" y="56" width="230" height="62" rx="10" fill="#F0EFFE"/><rect x="320" y="139" width="230" height="62" rx="10" fill="#FFFFFF"/><rect x="320" y="222" width="230" height="62" rx="10" fill="#E6F5F4"/><rect x="660" y="128" width="160" height="84" rx="10" fill="#FFFFFF"/><path d="M202 158 L314 92" marker-end="url(#g2bAr)"/><path d="M202 170 L314 170" marker-end="url(#g2bAr)"/><path d="M202 184 L314 250" marker-end="url(#g2bAr)"/><path d="M552 170 L654 170" marker-end="url(#g2bAr)"/><path d="M552 250 L654 188" marker-end="url(#g2bAr)"/><path d="M552 90 L596 108" stroke-dasharray="4 7"/><path d="M604 96 L592 122"/></g><text class="g2bH" x="30" y="34">YOU DELETED THE MEMORY. WHERE ELSE IS IT?</text><text class="g2bH" x="115" y="166" text-anchor="middle">A wrong fact</text><text class="g2bS" x="115" y="188" text-anchor="middle">said once</text><text class="g2bH" x="435" y="83" text-anchor="middle">Memory Bank</text><text class="g2bS" x="435" y="104" text-anchor="middle">deleted, restorable for 48 hours</text><text class="g2bH" x="435" y="166" text-anchor="middle">The old chat</text><text class="g2bS" x="435" y="187" text-anchor="middle">still says it</text><text class="g2bH" x="435" y="249" text-anchor="middle">A note, if a tool saved one</text><text class="g2bS" x="435" y="270" text-anchor="middle">still says it</text><text class="g2bH" x="740" y="166" text-anchor="middle">The desk</text><text class="g2bS" x="740" y="188" text-anchor="middle">can still repeat it</text></svg><figcaption>🔍 Click to zoom - one delete closes one path, not all three</figcaption></figure>
+    <details class="card" open><summary><span class="mode live">Live</span>Three habits that keep memory clean<span class="mini">4 min</span><span class="caret">▶</span></summary><div class="body"><p><strong>Save the person's words only.</strong> If you also save the desk's answers, one bad answer can become a memory. The lab sends Memory Bank only what the technician typed.</p><p><strong>Delete in every place.</strong> The memory, the old chats and any note. A deleted memory can also be restored for up to 48 hours, which helps after a mistake, and matters when someone asks you to erase their data.</p><p><strong>Notice when memory is missing.</strong> If Memory Bank does not answer, ADK's helper writes a warning to the log and carries on. The lab's version tells you on the screen.</p></div></details>
+    <details class="card"><summary><span class="mode self">Self-study</span>When someone plants a memory on purpose<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Google calls it memory poisoning: false information gets stored, and the agent acts on it in later chats. That is why rules live in your tools. If a memory said this technician may order 500 pieces, <code>draft_order</code> would still stop at 10.</p></div></details>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker"><span class="klabel">Part 3 · covers all three places</span><h2>Does the desk still know?</h2><span class="tag concept">4 min live</span></div>
+    <p class="lede">Choose where the fact is kept and what happens next. Guess before you look.</p>
+    <div class="cost" id="remember"></div>
+    <div class="callout tip"><p><strong>Try this next.</strong> Choose the last line of the list, where you delete the memory and the old chat goes on. Then find the settings that make the desk truly forget.</p></div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker"><span class="klabel">Build-along</span><h2>Restart it, and see what survives</h2><span class="tag demo">★ 22 min · everyone builds</span></div>
+    <p class="lede">Copy one box at a time in Cloud Shell. The days in the chat names are only labels, so you can run them all today. I expect this session to cost a few US cents at most.</p>
+    <div class="steps"><div class="step"><p><strong>Open the terminal again.</strong> Go to <a href="https://shell.cloud.google.com">shell.cloud.google.com</a> with your personal account and load your settings. If you deleted the project after session 1, run <code>bash ~/pellworth-desk/rebuild.sh</code> first, and set the spend cap again.</p><div class="prompt-box good"><span class="label">Load your settings</span>source ~/pellworth-desk/env.sh &amp;&amp; gcloud auth list</div></div><div class="step"><p><strong>Add the memory library, and permission to use it.</strong> Memory Bank has its own role, so give it to yourself. The version matters: from 2.12 this library makes a newer kind of memory bank, and ADK 2.17.1 asks for the older kind.</p><div class="prompt-box good"><span class="label">Library and role</span>~/pellworth-desk/.venv/bin/pip install -q "google-cloud-agentplatform==2.11.0"
+gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="user:$(gcloud config get-value account 2&gt;/dev/null)" --role=roles/aiplatform.memoryUser --condition=None --format=none</div></div><div class="step"><p><strong>Save the new files.</strong> The agent gains one tool, <code>remember_site</code>, and one helper that looks up memories before each answer. The other two files let you talk to the desk and look after its memory.</p><div class="prompt-box good"><span class="label">The agent, version 2</span><span class="long" tabindex="0">cat &gt; ~/pellworth-desk/desk/agent.py &lt;&lt;'END_OF_FILE'
+"""The Pellworth repair desk, version 2: it can also remember."""
+import json
+import os
+import subprocess
+import urllib.error
+import urllib.parse
+import urllib.request
+from functools import lru_cache
+from pathlib import Path
+
+from google.adk import Agent
+from google.adk.tools import ToolContext
+from google.adk.tools.preload_memory_tool import PreloadMemoryTool
+from google.genai import types
+
+MOST_PER_ORDER = 10  # a rule in code. No message can talk its way past it.
+DRAFTS = Path.home() / "pellworth-desk" / "drafts.jsonl"
+
+
+@lru_cache
+def sign_in():
+    """Where Part Finder lives, and a one-hour pass to get in as the technician app."""
+    def gcloud(*args):
+        return subprocess.run(["gcloud", *args], capture_output=True, text=True, check=True).stdout.strip()
+    url = gcloud("run", "services", "describe", "partfinder", f"--project={os.environ['PROJECT_ID']}",
+                 f"--region={os.environ['REGION']}", "--format=value(status.url)")
+    return url, gcloud("auth", "print-identity-token", f"--impersonate-service-account={os.environ['APP_SA']}",
+                       f"--audiences={url}", "--include-email")
+
+
+def check_stock(part: str) -&gt; dict:
+    """Is one part in stock, and how many days does delivery take?
+
+    Args:
+        part: A part number, such as PW-100
+    """
+    try:
+        url, token = sign_in()
+        request = urllib.request.Request(f"{url}/{urllib.parse.quote(part, safe='')}",
+                                         headers={"Authorization": f"Bearer {token}"})
+        with urllib.request.urlopen(request, timeout=30) as r:
+            body = json.load(r)
+        return {"part": body["part"], "in_stock": body["in_stock"], "arrives_in_days": body["arrives_in_days"]}
+    except urllib.error.HTTPError as e:
+        return {"error": "no part with this number" if e.code == 404 else "the stock system is not answering"}
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError):
+        return {"error": "the stock system is not answering"}  # a crash here would stop the whole agent
+
+
+def draft_order(part: str, quantity: int, site: str) -&gt; dict:
+    """Prepare an order for a person to approve. This does not order anything.
+
+    Args:
+        part: A part number, such as PW-100
+        quantity: How many pieces
+        site: Where to send it
+    """
+    if type(quantity) is not int or not 1 &lt;= quantity &lt;= MOST_PER_ORDER:
+        return {"refused": f"orders are limited to 1 to {MOST_PER_ORDER} pieces"}
+    stock = check_stock(part)
+    if not stock.get("in_stock"):
+        return {"refused": stock.get("error", "this part is not in stock")}
+    draft = {"part": stock["part"], "quantity": quantity, "site": site, "status": "waiting for a person"}
+    with DRAFTS.open("a") as f:
+        f.write(json.dumps(draft) + "\n")
+    return draft
+
+
+def remember_site(site: str, tool_context: ToolContext) -&gt; dict:
+    """Save the site where this technician usually works. Use it when they tell you.
+
+    Args:
+        site: The name of the site, such as Tuas
+    """
+    tool_context.state["user:site"] = site  # "user:" means every conversation with this person
+    return {"saved": site}
+
+
+root_agent = Agent(
+    name="desk",
+    model="gemini-3.8-flash",
+    instruction=("You help technicians at Pellworth Parts. Use check_stock for any question about stock or delivery. "
+                 "When someone asks for an order, call draft_order; the system decides whether to allow it. "
+                 "A draft is not an order: say that a person still has to approve it. "
+                 "Call remember_site when the technician says where they work. Their usual site: {user:site?}. "
+                 "If you do not know something about the past, say so. Never answer a stock question from memory. "
+                 "Answer in one or two short sentences."),
+    tools=[check_stock, draft_order, remember_site, PreloadMemoryTool()],
+    generate_content_config=types.GenerateContentConfig(
+        thinking_config=types.ThinkingConfig(thinking_level="low")),
+)
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">The memory keeper and the talker</span><span class="long" tabindex="0">cat &gt; ~/pellworth-desk/bank.py &lt;&lt;'END_OF_FILE'
+"""Look after the desk's long-term memory.
+bank.py create | bank.py list | bank.py add "a fact" | bank.py forget NUMBER"""
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+LAB = Path.home() / "pellworth-desk"
+FILE = LAB / "bank.json"
+WHO = {"app_name": "desk", "user_id": "technician"}  # each person's memories are kept apart
+
+
+def client():
+    import agentplatform
+    return agentplatform.Client(project=os.environ["GOOGLE_CLOUD_PROJECT"], location=os.environ["GOOGLE_CLOUD_LOCATION"])
+
+
+def bank_id():
+    try:
+        return json.loads(FILE.read_text())["id"]
+    except (OSError, ValueError, KeyError):
+        sys.exit("There is no memory bank yet. Run this first: bank.py create")
+
+
+def full_name():
+    return (f"projects/{os.environ['GOOGLE_CLOUD_PROJECT']}/locations/{os.environ['GOOGLE_CLOUD_LOCATION']}"
+            f"/reasoningEngines/{bank_id()}")
+
+
+def patiently(do):
+    """A new project or a new role can take a few minutes to be let in."""
+    for attempt in range(10):
+        try:
+            return do()
+        except Exception as e:
+            if getattr(e, "code", None) != 403 or attempt == 9:
+                sys.exit(f"Memory Bank said no: {str(e).replace(os.environ['PROJECT_ID'], 'YOUR-PROJECT')[:300]}")
+            print("Memory Bank is not ready for you yet, waiting 30 seconds")
+            time.sleep(30)
+
+
+def memories(bank):
+    found = patiently(lambda: list(bank.memory_banks.memories.list(name=full_name())))
+    return sorted((m for m in found if m.scope == WHO), key=lambda m: m.name)
+
+
+def main():
+    if os.environ.get("GOOGLE_CLOUD_PROJECT") != os.environ.get("PROJECT_ID", "?"):
+        sys.exit("Run this first: source ~/pellworth-desk/env.sh")
+    what, rest, bank = (sys.argv[1:] or [""])[0], sys.argv[2:], client()
+    if what == "create":
+        if not FILE.exists():
+            print("Making the memory bank. The first one takes 1 to 2 minutes")
+            made = patiently(lambda: bank.memory_banks.create(config={"display_name": "pellworth-desk"}))
+            FILE.write_text(json.dumps({"id": made.name.split("/")[-1], "added": [], "forgotten": []}))
+        memories(bank)  # prove that you may read it
+        print("The memory bank is ready")
+    elif what == "list":
+        rows = memories(bank)
+        for n, m in enumerate(rows, 1):
+            print(f"  {n}. {m.fact}")
+        print(f"Memories about this technician: {len(rows)}")
+    elif what == "add" and len(rest) == 1:
+        full_name()
+        patiently(lambda: bank.memory_banks.memories.create(name=full_name(), fact=rest[0], scope=WHO))
+        notes = json.loads(FILE.read_text())
+        notes["added"].append(rest[0])
+        FILE.write_text(json.dumps(notes))
+        print("Added, with no check of whether it is true")
+    elif what == "forget" and len(rest) == 1 and rest[0].isdigit():
+        rows, n = memories(bank), int(rest[0])
+        if not 1 &lt;= n &lt;= len(rows):
+            sys.exit(f"There is no memory {n}. Run bank.py list first")
+        patiently(lambda: bank.memory_banks.memories.delete(name=rows[n - 1].name))
+        notes = json.loads(FILE.read_text())
+        notes["forgotten"].append(rows[n - 1].fact)
+        FILE.write_text(json.dumps(notes))
+        print(f"Forgotten: {rows[n - 1].fact}")
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main()
+END_OF_FILE
+cat &gt; ~/pellworth-desk/talk.py &lt;&lt;'END_OF_FILE'
+"""Talk to the desk in a named conversation, and see what it starts with.
+Every run is a fresh start of the program, so only what was saved can come back."""
+import argparse
+import asyncio
+import json
+import logging
+import os
+import sys
+import time
+from pathlib import Path
+
+if not os.environ.get("PROJECT_ID") or os.environ.get("GOOGLE_CLOUD_PROJECT") != os.environ["PROJECT_ID"]:
+    sys.exit("Run this first: source ~/pellworth-desk/env.sh")
+
+from google.adk.agents.run_config import RunConfig, ToolThreadPoolConfig
+from google.adk.memory import VertexAiMemoryBankService
+from google.adk.runners import Runner
+from google.adk.sessions import InMemorySessionService
+from google.adk.sessions.sqlite_session_service import SqliteSessionService
+from google.genai import errors, types
+
+from bank import bank_id
+from desk.agent import root_agent, sign_in
+
+logging.disable(logging.CRITICAL)
+LAB = Path.home() / "pellworth-desk"
+
+parser = argparse.ArgumentParser()
+parser.add_argument("message")
+parser.add_argument("--chat", required=True, help="the name of the conversation, such as monday")
+parser.add_argument("--store", choices=["nowhere", "file"], default="file", help="where conversations are kept")
+parser.add_argument("--bank", action="store_true", help="also use long-term memory")
+args = parser.parse_args()
+
+
+class WatchedMemory(VertexAiMemoryBankService):
+    """ADK carries on quietly when memory fails. This version keeps a note, so you find out."""
+    found, failed = [], False
+
+    async def search_memory(self, **question):
+        try:
+            answer = await super().search_memory(**question)
+        except Exception:
+            self.failed = True
+            raise
+        self.found = [m.content.parts[0].text for m in answer.memories]
+        return answer
+
+
+async def talk():
+    who = {"app_name": "desk", "user_id": "technician"}
+    sessions = InMemorySessionService() if args.store == "nowhere" else SqliteSessionService(str(LAB / "chats.db"))
+    memory = WatchedMemory(project=os.environ["GOOGLE_CLOUD_PROJECT"], location=os.environ["GOOGLE_CLOUD_LOCATION"],
+                           agent_engine_id=bank_id()) if args.bank else None
+    chat = (await sessions.get_session(**who, session_id=args.chat)
+            or await sessions.create_session(**who, session_id=args.chat))
+    earlier = [e for e in chat.events if e.content]
+    log = {"chat": args.chat, "store": args.store, "bank": args.bank, "message": args.message,
+           "earlier": len(earlier), "site": chat.state.get("user:site"), "memories": [], "answer": ""}
+    print(f"Starts with: {len(earlier)} earlier steps in this chat, site {log['site'] or 'not known'}")
+    print(f"Technician:  {args.message}")
+    runner = Runner(agent=root_agent, app_name="desk", session_service=sessions, memory_service=memory)
+    config = RunConfig(max_llm_calls=5, tool_thread_pool_config=ToolThreadPoolConfig(max_workers=4))
+    async for event in runner.run_async(user_id="technician", session_id=args.chat,
+                                        new_message=types.UserContent(args.message), run_config=config):
+        for part in (event.content.parts if event.content else None) or []:
+            if part.function_call:
+                print(f"             (uses {part.function_call.name})")
+            elif part.text and not part.thought:
+                log["answer"] += part.text.strip() + " "
+    print(f"Desk:        {log['answer'].strip()}")
+    if memory:
+        log["memories"] = memory.found
+        if memory.failed:
+            print("WARNING: long-term memory did not answer, so the desk replied without it")
+        for fact in memory.found:
+            print(f"Remembered:  {fact}")
+        print("Saving what matters from this message. This can take half a minute")
+        chat = await sessions.get_session(**who, session_id=args.chat)
+        # Only the technician's own words. Saving the desk's answers could turn its mistakes into memories.
+        new = [e for e in [e for e in chat.events if e.content][len(earlier):] if e.author == "user"]
+        await memory.add_events_to_memory(**who, events=new, custom_metadata={"wait_for_completion": True})
+    return log
+
+
+try:
+    sign_in()
+except Exception:
+    sys.exit("Part Finder did not let us in. Wait a minute and try again")
+try:
+    log = asyncio.run(talk())
+except errors.APIError as e:
+    sys.exit(f"Google said no ({e.code}): {str(e).replace(os.environ['PROJECT_ID'], 'YOUR-PROJECT')[:300]}")
+with (LAB / "talks.jsonl").open("a") as f:
+    f.write(json.dumps(log | {"at": time.time()}) + "\n")
+END_OF_FILE</span></div></div><div class="step"><p><strong>Watch it forget.</strong> Each run is a fresh start of the program. Here the chat is saved nowhere. The second question uses the same chat name, so will the desk know the site?</p><div class="prompt-box good"><span class="label">Tell it</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/talk.py --chat monday --store nowhere "I work at the Tuas site"</div><div class="prompt-box good"><span class="label">Ask it</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/talk.py --chat monday --store nowhere "Which site do I work at?"</div></div><div class="step"><p><strong>Save the chat in a file.</strong> Now the same two messages, and then a new chat. Read the line <code>Starts with</code> each time. The third run has no earlier steps, but it still knows the site. Which place did that come from?</p><div class="prompt-box good"><span class="label">Tell it, and save</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/talk.py --chat monday "I work at the Tuas site"</div><div class="prompt-box good"><span class="label">Same chat, after a restart</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/talk.py --chat monday "Which site do I work at?"</div><div class="prompt-box good"><span class="label">A new chat</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/talk.py --chat tuesday "Which site do I work at?"</div></div><div class="step"><p><strong>Give it a long-term memory.</strong> The first memory bank takes a minute or two to make. No tool saves the delivery time: Memory Bank reads your message and decides for itself. Each run waits for that to finish.</p><div class="prompt-box good"><span class="label">Make the memory bank</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/bank.py create</div><div class="prompt-box good"><span class="label">Say something worth keeping</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/talk.py --chat wednesday --bank "I prefer deliveries before 8 in the morning"</div><div class="prompt-box good"><span class="label">Ask in a new chat</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/talk.py --chat thursday --bank "When should you deliver to me?"</div></div><div class="step"><p><strong>Plant a wrong memory, then hunt it down.</strong> The first box adds a false fact. Ask about it, and see how sure the desk sounds. Then list the memories, and forget the wrong one. <strong>Check its number in the list first</strong>: it may not be 2.</p><div class="prompt-box good"><span class="label">Add a false fact</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/bank.py add "The technician's site is closed on Thursdays"</div><div class="prompt-box good"><span class="label">Ask about it</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/talk.py --chat friday --bank "Which day is my site closed?"</div><div class="prompt-box good"><span class="label">Find it</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/bank.py list</div><div class="prompt-box good"><span class="label">Forget it, by its number</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/bank.py forget 2</div><div class="prompt-box good"><span class="label">Ask again, in a new chat</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/talk.py --chat saturday --bank "Which day is my site closed?"</div></div><div class="step"><p><strong>Prove it.</strong> This check only reads, and prints no project IDs or addresses. You want <code>6 of 6 ready</code>.</p><div class="prompt-box good"><span class="label">The check</span><span class="long" tabindex="0">cat &gt; ~/pellworth-desk/check2.py &lt;&lt;'END_OF_FILE'
+"""Session 2 check. It only reads, and prints no project IDs, addresses or tokens."""
+import json
+import os
+import sys
+from pathlib import Path
+
+LAB = Path.home() / "pellworth-desk"
+passed = 0
+
+
+def report(ok, good, bad, fix):
+    global passed
+    passed += bool(ok)
+    print(f"PASS  {good}" if ok else f"TODO  {bad}\n      {fix}")
+
+
+def lines(name):
+    try:
+        return [json.loads(x) for x in (LAB / name).read_text().splitlines()]
+    except (OSError, ValueError):
+        return []
+
+
+if os.environ.get("GOOGLE_CLOUD_PROJECT") != os.environ.get("PROJECT_ID", "?"):
+    sys.exit("Run this first: source ~/pellworth-desk/env.sh")
+talks = lines("talks.jsonl")
+try:
+    notes = json.loads((LAB / "bank.json").read_text())
+except (OSError, ValueError):
+    notes = {"added": [], "forgotten": []}
+facts = None
+if "id" in notes:
+    from bank import client, memories
+    facts = [m.fact for m in memories(client())]
+
+lost = [t for a, t in zip(talks, talks[1:]) if a["chat"] == t["chat"] and a["store"] == t["store"] == "nowhere"]
+report(lost and all(t["earlier"] == 0 and not t["site"] for t in lost), "Saved nowhere: the second run knew nothing",
+       "You have not tried the same chat twice with --store nowhere", "Run step 3 again")
+report(any(t["store"] == "file" and t["earlier"] &gt; 0 for t in talks), "Saved in a file: the same chat carried on after a restart",
+       "No chat has carried on yet", "Run step 4 again, with the same chat name twice")
+report(any(t["store"] == "file" and t["earlier"] == 0 and t["site"] and not t["bank"] for t in talks),
+       "A new chat still knew the site", "No new chat has started with a known site",
+       "Run step 4 again. If the site is not saved, say: I work at the Tuas site")
+made = [f for f in facts or [] if f not in notes["added"]]
+report(made, f"Memory Bank made its own memories from what you said: {len(made)}", "Memory Bank has no memories of its own",
+       "Run step 5 again")
+report(any(t["bank"] and t["earlier"] == 0 and t["memories"] for t in talks), "A new chat used a long-term memory",
+       "No new chat has used a long-term memory", "Run step 5 again, with a new chat name")
+wrong = notes["added"][-1] if notes["added"] else None
+used = [i for i, t in enumerate(talks) if wrong and wrong in t["memories"]]
+clean = [t for t in talks[used[-1] + 1:] if t["bank"]] if used else []
+report(used and clean and facts is not None and wrong not in facts, "The wrong memory was used, found and forgotten",
+       "The wrong memory is still in play, or was never used" if wrong else "You have not added the wrong memory yet",
+       "Do step 6 in order: add, ask, list, forget, ask again")
+print(f"\n{passed} of 6 ready")
+sys.exit(passed != 6)
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">Check everything</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/check2.py</div></div></div>
+    <div class="callout tip"><p><strong>If something fails.</strong> New permissions can take a few minutes, so <code>bank.py</code> waits and tries again by itself. If the desk does not save your site, say it again in the same words. If no memory was made, run the delivery message again with a new chat name: Memory Bank keeps only what it judges useful. If you see a warning that memory did not answer, wait a minute and repeat that box. Remove your email and project ID before you share anything except the check.</p></div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 3</h2><span class="tag exercise">15 min</span></div>
+    <ol>
+      <li><strong>Find the leftover.</strong> You deleted the wrong memory. Now go back to the old chat, with Memory Bank switched off. What does it say, and where did that come from?
+      <div class="prompt-box good"><span class="label">Back to Friday</span>source ~/pellworth-desk/env.sh
+~/pellworth-desk/.venv/bin/python ~/pellworth-desk/talk.py --chat friday "Which day did you say my site is closed?"</div></li>
+      <li><strong>Change your mind.</strong> Give a new delivery time, then list the memories. Did Memory Bank add a second fact, or correct the first?
+      <div class="prompt-box good"><span class="label">A new preference</span>~/pellworth-desk/.venv/bin/python ~/pellworth-desk/talk.py --chat sunday --bank "I now prefer deliveries after 2 in the afternoon"
+~/pellworth-desk/.venv/bin/python ~/pellworth-desk/bank.py list</div></li>
+      <li><strong>Write the rule.</strong> For your own agent, name one fact for each place, and one that must never be remembered.</li>
+      <li><strong>Leave it running.</strong> Keep the project for session 3. Memory Bank charges for storage and requests, and this lab uses very little of either.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+    <p>Clear all three and session 2 gets stamped in your passport.</p>
+    <div class="quiz-q" data-answer="1"><p class="qtext">1 · A technician starts a new chat. The desk already knows their site, but Memory Bank is not in use. How?</p><button class="qopt" type="button">A · It read the old chat</button><button class="qopt" type="button">B · A tool saved the site as a note about the person</button><button class="qopt" type="button">C · Gemini remembers people it has met</button><button class="qopt" type="button">D · It guessed from the question</button><p class="qwhy">State whose name starts with user: follows the person into every chat. A new chat never contains the old one, and Gemini itself keeps nothing between calls.</p></div><div class="quiz-q" data-answer="3"><p class="qtext">2 · You delete a wrong memory from Memory Bank. The next day the desk repeats it. What should you look at first?</p><button class="qopt" type="button">A · Whether Gemini learned it</button><button class="qopt" type="button">B · Whether the delete needs 48 hours to work</button><button class="qopt" type="button">C · Whether another technician said it</button><button class="qopt" type="button">D · Whether it is the old chat, which still contains it</button><p class="qwhy">Deleting a memory does not touch saved chats or notes. The 48 hours are how long you can restore a deleted memory. The desk stops getting it when you delete it.</p></div><div class="quiz-q" data-answer="0"><p class="qtext">3 · Memory Bank is down for five minutes. What does ADK's memory helper do?</p><button class="qopt" type="button">A · Writes a warning to the log, and the desk answers without its memories</button><button class="qopt" type="button">B · Stops the whole answer</button><button class="qopt" type="button">C · Waits until Memory Bank is back</button><button class="qopt" type="button">D · Asks the technician to repeat themselves</button><p class="qwhy">The desk still answers, and nothing in the answer says that memories are missing. That is why the lab's talker prints a warning of its own.</p></div>
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+    <div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Sessions: one chat and its steps</span><span class="note"><a href="https://adk.dev/sessions/session/">Google docs</a>, read 25 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">State, and what each prefix means</span><span class="note"><a href="https://adk.dev/sessions/state/">Google docs</a>, read 25 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Long-term memory in ADK</span><span class="note"><a href="https://adk.dev/sessions/memory/">Google docs</a>, read 25 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Memory Bank, and the risk of false memories</span><span class="note"><a href="https://docs.cloud.google.com/gemini/platform/scale/memory-bank">Google docs</a>, read 25 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">How memories are picked, merged and removed</span><span class="note"><a href="https://docs.cloud.google.com/gemini/platform/scale/memory-bank/generate-memories">Google docs</a>, read 25 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">What stays after you delete a memory</span><span class="note"><a href="https://docs.cloud.google.com/gemini/platform/scale/memory-bank/revisions">Google docs</a>, read 25 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Setting up Memory Bank, roles and versions</span><span class="note"><a href="https://docs.cloud.google.com/gemini/platform/scale/memory-bank/setup">Google docs</a>, read 25 December 2026</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Pellworth Parts</span><span class="note">Constructed example; the company, its technician and the Thursday mix-up are invented</span></div></div>
+    <p>What ADK does when memory is down was also checked by running ADK 2.17.1 on 25 December 2026. Helps with section 3 of the Professional Agentic Architect exam, on sessions and memory.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 2 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2"><div class="cheat-item"><b>This chat</b><span>A session. Save it in a file or database, or a restart wipes it.</span></div><div class="cheat-item"><b>This person</b><span>tool_context.state["user:site"]. There in every chat with them.</span></div><div class="cheat-item"><b>Long term</b><span>Memory Bank. Gemini picks the facts, so read them now and then.</span></div><div class="cheat-item"><b>To forget</b><span>Check three places: the memory, the old chats and the notes.</span></div><div class="cheat-item"><b>What to save</b><span>The person's words, not the desk's answers.</span></div><div class="cheat-item"><b>Live facts</b><span>Never from memory. Stock comes from the tool, every time.</span></div></div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>Your agent still decides for itself what to do next. In session 3 you draw the order of work: which steps come first, which run together, and where a person has to say yes.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 2 of 6 · learn-adk-agents-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="../index.html">← Course home</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/remember.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

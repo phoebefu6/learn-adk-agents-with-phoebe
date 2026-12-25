@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Six hands-on sessions in your own Google Cloud account. Build agents in Python with ADK, control what they remember, test one agent against a team, and keep working when one breaks.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Agents in Code with ADK - learn with phoebe">
+<meta property="og:description" content="Six hands-on sessions in your own Google Cloud account. Build agents in Python with ADK, control what they remember, test one agent against a team, and keep working when one breaks.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-adk-agents-with-phoebe/">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-adk-agents-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-adk-agents-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Agents in Code with ADK with Phoebe</title>
+<link rel="stylesheet" href="assets/style.css?v=1">
+<style>
+  .stats-row { display: flex; gap: 2.4rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 2.1rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: .72rem; opacity: 1; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; }
+
+  .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .course-card {
+    border: 1px solid var(--hairline);
+    border-top: 4px solid var(--diff, var(--indigo));
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    text-decoration: none;
+    color: var(--ink);
+    background: #fff;
+    transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease;
+    position: relative;
+  }
+  .course-card:hover { border-color: var(--indigo-soft); border-top-color: var(--diff, var(--indigo)); box-shadow: 0 8px 28px rgba(var(--shadow-rgb),.14); transform: translateY(-3px); }
+  .course-card .cicon { font-size: 1.7rem; line-height: 1; }
+  .course-card .cnum { font-size: .72rem; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: .1em; }
+  .course-card h3 { font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+  .course-card p { font-size: .85rem; color: var(--muted); flex: 1; }
+  .course-card .meta { display: flex; gap: .4rem; flex-wrap: wrap; }
+
+  .diff-legend { display: flex; gap: 1rem; margin-top: 1.6rem; font-size: .74rem; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+  .diff-legend i { display: inline-block; width: .85rem; height: .35rem; border-radius: 999px; margin-right: .35rem; vertical-align: middle; }
+
+  .paths { margin-top: 2.6rem; }
+  .paths h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .3rem; }
+  .paths .plede { color: var(--muted); font-size: .92rem; margin-bottom: .8rem; }
+  .path { display: flex; gap: .55rem; align-items: center; padding: .75rem 0; border-bottom: .5px solid var(--hairline); flex-wrap: wrap; }
+  .path:last-child { border-bottom: none; }
+  .path b { min-width: 15.5rem; font-size: .9rem; }
+  .path .pstep { background: var(--indigo-50); color: var(--indigo-deep); border-radius: 999px; padding: .16rem .68rem; font-weight: 700; font-size: .8rem; text-decoration: none; transition: all .12s ease; }
+  .path .pstep:hover { background: var(--indigo); color: #fff; }
+  .path .parr { color: var(--muted); font-weight: 700; }
+
+  .mm-section { margin-top: 1.6rem; }
+  .mm-section h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .2rem; }
+  .mm-section .mm-lede { color: var(--muted); font-size: .92rem; margin-bottom: .4rem; }
+  .mm-wrap { border: 1px solid var(--hairline); border-radius: var(--radius); background: #fff; padding: .6rem; overflow-x: auto; }
+  .mm-svg { width: 100%; height: auto; display: block; max-width: 60rem; margin: 0 auto; min-width: 34rem; }
+  .mm-link { cursor: pointer; text-decoration: none; }
+  .mm-node rect { transition: opacity .15s ease, filter .15s ease; }
+  .mm-node text { pointer-events: none; }
+  .mm-link:hover .mm-node rect { filter: brightness(1.06); }
+  .mm-edge { transition: opacity .15s ease; }
+
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn ADK Agents with Phoebe</div>
+    <h1>Build agents, then <span class="accent">break them on purpose</span></h1>
+    <p class="sub">Six sessions in your own Google Cloud account. You build a repair desk in Python with ADK, Google's Agent Development Kit. You decide what it remembers, when a person must say yes, and what it does when another agent goes quiet. Every lab ends with a script that checks your work.</p>
+    <div class="stats-row">
+      <div class="stat"><b>6</b><span>sessions</span></div>
+      <div class="stat"><b>45</b><span>minutes each, plus waiting</span></div>
+      <div class="stat"><b>12</b><span>requests to test a team</span></div>
+      <div class="stat"><b>4</b><span>ways to break the supplier</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="build">
+    <div class="paths">
+      <h2>What you build</h2>
+      <p class="plede">Pellworth Parts, a constructed example, sells spare parts. Its technicians ask from the site: is this part in stock, how do I fit it, and can I have two? You build the desk that answers, remembers, asks a person before it orders, and calls an outside supplier when the shelf is empty.</p>
+    </div>
+    <figure class="zoomable"><svg viewBox="0 0 850 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A technician asks the repair desk, an agent that keeps a record, from session 1. The desk has a memory from session 2 and an order of work with a person's approval from session 3. In session 4 you test whether stock and manual need specialists of their own. In session 5 the desk sends one line, with a pass, through a door to a supplier in another service. In session 6 that supplier breaks.">
+<defs><filter id="homeSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="homeAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#12292B" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+<style>.homeH { font: 800 13px Inter, sans-serif; fill: #12292B; } .homeS { font: 400 12px Inter, sans-serif; fill: #465C5E; } .homeG { font: 700 12px Inter, sans-serif; fill: #08484B; }</style>
+<g filter="url(#homeSk)" stroke="#12292B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="142" width="150" height="64" rx="10" fill="#FFFFFF"/><rect x="240" y="128" width="190" height="92" rx="10" fill="#F0EFFE"/><rect x="240" y="28" width="190" height="56" rx="10" fill="#E6F5F4"/><rect x="240" y="266" width="190" height="56" rx="10" fill="#E6F5F4"/><rect x="492" y="28" width="130" height="56" rx="10" fill="#FFFFFF"/><rect x="492" y="146" width="130" height="56" rx="10" fill="#FFFFFF"/><rect x="688" y="128" width="150" height="92" rx="10" fill="#F0EFFE"/><path d="M172 174 L234 174" marker-end="url(#homeAr)"/><path d="M320 126 L320 90" marker-end="url(#homeAr)"/><path d="M350 88 L350 122" marker-end="url(#homeAr)"/><path d="M335 222 L335 260" marker-end="url(#homeAr)"/><path d="M432 150 L490 90" marker-end="url(#homeAr)"/><path d="M432 174 L486 174" marker-end="url(#homeAr)"/><path d="M432 204 L560 254 L720 254 L750 226" marker-end="url(#homeAr)"/><path d="M662 20 L662 236 M662 272 L662 322" stroke-width="4"/></g><text class="homeH" x="93" y="170" text-anchor="middle">Technician</text><text class="homeS" x="93" y="189" text-anchor="middle">needs a part</text><text class="homeH" x="335" y="168" text-anchor="middle">Repair desk</text><text class="homeS" x="335" y="187" text-anchor="middle">session 1: with a record</text><text class="homeH" x="335" y="52" text-anchor="middle">Memory</text><text class="homeS" x="335" y="71" text-anchor="middle">session 2: what it keeps</text><text class="homeH" x="335" y="290" text-anchor="middle">Order of work</text><text class="homeS" x="335" y="309" text-anchor="middle">session 3: a person says yes</text><text class="homeH" x="557" y="52" text-anchor="middle">Stock</text><text class="homeS" x="557" y="71" text-anchor="middle">session 4: a team?</text><text class="homeH" x="557" y="170" text-anchor="middle">Manual</text><text class="homeS" x="557" y="189" text-anchor="middle">session 4: a team?</text><text class="homeH" x="763" y="168" text-anchor="middle">Supplier</text><text class="homeS" x="763" y="187" text-anchor="middle">session 5: next door</text><text class="homeS" x="763" y="206" text-anchor="middle">session 6: breaks</text><text class="homeS" x="560" y="276" text-anchor="middle">one line, with a pass</text></svg><figcaption>🔍 Click to zoom - the finished system, and the session that adds each piece</figcaption></figure>
+  </section>
+
+  <section class="section" id="sessions">
+    <div class="paths" style="margin-top:0">
+      <h2>The six sessions</h2>
+      <p class="plede">Take them in order. Each lab starts from the project you left in the one before.</p>
+    </div>
+    <div class="course-grid">
+      <a class="course-card" href="courses/01-your-first-agent-and-what-it-did.html" style="--diff:#FBBF24">
+        <span class="cicon">🎬</span>
+        <span class="cnum">Session 1 · building up</span>
+        <h3>Your first agent, and what it did</h3>
+        <p>Build a desk with two tools in ADK, ask it three questions, and read the record of every step it took.</p>
+        <span class="meta"><span class="pill amber">▶ Start here</span><span class="pill light">Agent + record</span></span>
+      </a>
+      <a class="course-card" href="courses/02-what-it-remembers.html" style="--diff:#FBBF24">
+        <span class="cicon">🧠</span>
+        <span class="cnum">Session 2 · building up</span>
+        <h3>What it remembers</h3>
+        <p>Restart the desk and see what survives. Then give it a long memory, find a wrong one, and delete it.</p>
+        <span class="meta"><span class="pill light">Memory</span></span>
+      </a>
+      <a class="course-card" href="courses/03-draw-the-order-of-work.html" style="--diff:#FBBF24">
+        <span class="cicon">🗺️</span>
+        <span class="cnum">Session 3 · building up</span>
+        <h3>Draw the order of work</h3>
+        <p>Draw the steps yourself, pause for a person, cut the power, and carry on without ordering twice.</p>
+        <span class="meta"><span class="pill light">Workflows</span></span>
+      </a>
+      <a class="course-card" href="courses/04-one-agent-or-three.html" style="--diff:#FBBF24">
+        <span class="cicon">⚖️</span>
+        <span class="cnum">Session 4 · building up</span>
+        <h3>One agent or three?</h3>
+        <p>Send the same 12 requests to one agent and to a team, then compare right answers, calls and cost.</p>
+        <span class="meta"><span class="pill light">Agent teams</span></span>
+      </a>
+      <a class="course-card" href="courses/05-an-agent-next-door.html" style="--diff:#FBBF24">
+        <span class="cicon">🚪</span>
+        <span class="cnum">Session 5 · building up</span>
+        <h3>An agent next door</h3>
+        <p>Run a supplier agent as its own locked service, call it from your desk, and see every word that crosses.</p>
+        <span class="meta"><span class="pill light">Agent2Agent</span></span>
+      </a>
+      <a class="course-card" href="courses/06-when-one-agent-fails.html" style="--diff:#FB923C">
+        <span class="cicon">🧯</span>
+        <span class="cnum">Session 6 · challenging</span>
+        <h3>When one agent fails</h3>
+        <p>Break the supplier four ways, keep the desk useful each time, then shut the project down.</p>
+        <span class="meta"><span class="pill light">Limits + backup</span></span>
+      </a>
+    </div>
+    <div class="diff-legend"><span><i style="background:#FBBF24"></i>building up</span><span><i style="background:#FB923C"></i>challenging</span></div>
+  </section>
+
+  <section class="section" id="before">
+    <div class="paths" style="margin-top:0">
+      <h2>Before you start</h2>
+    </div>
+    <div class="callout win"><p><strong>This uses real money, in small amounts.</strong> I expect the six labs together to cost less than 1 US dollar if you run each once. Session 1 sets a spend cap on Gemini, and session 6 ends by shutting the whole project down. A Google AI Pro plan does not pay for these calls: they are billed to your Google Cloud account.</p></div>
+    <div class="callout tip"><p><strong>What you need.</strong> A personal Google account, a payment card for Google Cloud billing, and a browser. Everything runs in Cloud Shell, so there is nothing to install. Use a personal account, not your employer's.</p></div>
+    <div class="callout tip"><p><strong>What helps.</strong> Read a little Python, and know what a tool call is. You copy the code, so you do not need to write any from memory. If tool calls are new to you, take <a href="https://phoebefu6.github.io/learn-gemini-for-builders-with-phoebe/">Gemini for Builders</a> first. If projects and permissions are new, start with <a href="https://phoebefu6.github.io/learn-google-cloud-engineer-with-phoebe/">Google Cloud Engineer: Hands-On</a>.</p></div>
+    <div class="callout tip"><p><strong>Versions change.</strong> The labs install ADK 2.17.1 exactly, so they keep working as written. Prices, model names and measurements are from 25 December 2026, so check them before you build something real.</p></div>
+  </section>
+
+  <section class="section" id="paths">
+    <div class="paths" style="margin-top:0">
+      <h2>Choose your path</h2>
+      <p class="plede">The labs build on each other. If you only want to read, start anywhere.</p>
+      <div class="path"><b>🛠️ Do every lab</b><a class="pstep" href="courses/01-your-first-agent-and-what-it-did.html">1</a><span class="parr">→</span><a class="pstep" href="courses/02-what-it-remembers.html">2</a><span class="parr">→</span><a class="pstep" href="courses/03-draw-the-order-of-work.html">3</a><span class="parr">→</span><a class="pstep" href="courses/04-one-agent-or-three.html">4</a><span class="parr">→</span><a class="pstep" href="courses/05-an-agent-next-door.html">5</a><span class="parr">→</span><a class="pstep" href="courses/06-when-one-agent-fails.html">6</a></div>
+      <div class="path"><b>📖 Read about control</b><a class="pstep" href="courses/01-your-first-agent-and-what-it-did.html">1</a><span class="parr">→</span><a class="pstep" href="courses/02-what-it-remembers.html">2</a><span class="parr">→</span><a class="pstep" href="courses/03-draw-the-order-of-work.html">3</a></div>
+      <div class="path"><b>📖 Read about teams</b><a class="pstep" href="courses/04-one-agent-or-three.html">4</a><span class="parr">→</span><a class="pstep" href="courses/05-an-agent-next-door.html">5</a><span class="parr">→</span><a class="pstep" href="courses/06-when-one-agent-fails.html">6</a></div>
+    </div>
+  </section>
+
+  <section class="section mm-section" id="map">
+    <h2>The knowledge map 🧠</h2>
+    <p class="mm-lede">The whole course at a glance. Hover over a session to see its ideas, and click any box to go there.</p>
+    <div class="mm-wrap"><div id="mindmap"></div></div>
+  </section>
+
+  <footer class="pagefoot">
+    <span>learn-adk-agents-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+  </footer>
+
+</main>
+
+<script>
+window.MINDMAP_DATA = {"title": "Agents in Code\nwith ADK", "centerColor": "#08484B", "sessions": [{"label": "Your first\nagent", "href": "courses/01-your-first-agent-and-what-it-did.html", "color": "#FBBF24", "concepts": [{"label": "Gemini asks, ADK carries", "href": "courses/01-your-first-agent-and-what-it-did.html#part-1"}, {"label": "What stays yours", "href": "courses/01-your-first-agent-and-what-it-did.html#part-2"}, {"label": "Who acts next?", "href": "courses/01-your-first-agent-and-what-it-did.html#part-3"}]}, {"label": "What it\nremembers", "href": "courses/02-what-it-remembers.html", "color": "#FBBF24", "concepts": [{"label": "Three places", "href": "courses/02-what-it-remembers.html#part-1"}, {"label": "Forgetting is harder", "href": "courses/02-what-it-remembers.html#part-2"}, {"label": "Does it still know?", "href": "courses/02-what-it-remembers.html#part-3"}]}, {"label": "Order of\nwork", "href": "courses/03-draw-the-order-of-work.html", "color": "#FBBF24", "concepts": [{"label": "You draw the path", "href": "courses/03-draw-the-order-of-work.html#part-1"}, {"label": "Stop, wait, carry on", "href": "courses/03-draw-the-order-of-work.html#part-2"}, {"label": "Pull the plug", "href": "courses/03-draw-the-order-of-work.html#part-3"}]}, {"label": "One or\nthree?", "href": "courses/04-one-agent-or-three.html", "color": "#FBBF24", "concepts": [{"label": "Two shapes, same tools", "href": "courses/04-one-agent-or-three.html#part-1"}, {"label": "Lost and saved", "href": "courses/04-one-agent-or-three.html#part-2"}, {"label": "When a team pays off", "href": "courses/04-one-agent-or-three.html#part-3"}]}, {"label": "An agent\nnext door", "href": "courses/05-an-agent-next-door.html", "color": "#FBBF24", "concepts": [{"label": "The card and the pass", "href": "courses/05-an-agent-next-door.html#part-1"}, {"label": "What did we tell them?", "href": "courses/05-an-agent-next-door.html#part-2"}, {"label": "Guess what they read", "href": "courses/05-an-agent-next-door.html#part-3"}]}, {"label": "When one\nfails", "href": "courses/06-when-one-agent-fails.html", "color": "#FB923C", "concepts": [{"label": "How long is too long?", "href": "courses/06-when-one-agent-fails.html#part-1"}, {"label": "Silence is not a no", "href": "courses/06-when-one-agent-fails.html#part-2"}, {"label": "Break the team", "href": "courses/06-when-one-agent-fails.html#part-3"}]}]};
+</script>
+<script src="assets/mindmap.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>
